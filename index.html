@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="LeRex Elike : Koutoh Elike Kossi David, artiste visuel togolais. Portraits, fresques, peinture, body painting, art numérique, croquis et ateliers créatifs." />
+    <title>LeRex Elike | Artiste Visuel Togolais</title>
+    <link rel="preload" as="image" href="video/frames/light/f_000.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="photo/lerexwb.png" fetchpriority="high" />
+    <script>
+      (function () {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('js-hero-seq');
+        }
+        if (localStorage.getItem('lerex-theme') === 'dark') {
+          document.documentElement.classList.add('dark-init');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="shortcut icon" href="photo/lerexwb.png" type="image/x-icon">
+
+  </head>
+  <body>
+    <!-- Grain overlay (light mode) -->
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Hexagonal fissures texture overlay (dark mode only) -->
+    <div class="hex-cracks" aria-hidden="true"></div>
+
+    <!-- Custom cursor -->
+    <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+    <!-- 3D Foreground Canvas (Paper Airplane flies in front of content) -->
+    <canvas id="scene3d" aria-hidden="true"></canvas>
+
+    <!-- ═══════════════════ HEADER ═══════════════════ -->
+    <header class="header" id="top">
+      <nav class="nav container" aria-label="Navigation principale">
+        <a href="#top" class="brand" aria-label="LeRex Elike, accueil">
+          <span class="brand-main">LeRex</span><span class="brand-accent">Elike</span>
+        </a>
+        <div class="nav-menu" id="nav-menu">
+          <a href="#parcours">Parcours</a>
+          <a href="#univers">Savoir-faire</a>
+          <a href="#videos">Vidéos</a>
+          <a href="#galerie">Galerie</a>
+          <a href="#atelier-3d">Atelier 3D</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-end">
+          <button class="theme-btn" type="button" aria-label="Changer de thème" aria-pressed="false">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A7.5 7.5 0 0 1 9.5 4a7.5 7.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M16.9 16.9l2.1 2.1M2 12h3M19 12h3M4.9 19.1l2.1-2.1M16.9 7.1l2.1-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+          </button>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ═══════════════════ 1. HERO : IDENTITÉ DE L'ARTISTE (MOTION DESIGN SCROLL) ═══════════════════ -->
+      <section class="hero hero-runway" id="home">
+        <div class="hero-sticky">
+          <div class="container hero-grid">
+            <div class="hero-content">
+              <p class="hero-label hero-write" data-write-stage="label">TOGO'S FINEST VISUAL ARTIST</p>
+              <h1 class="hero-title">
+                <span class="title-row hero-write" data-write-stage="r1">L'ART NE SE</span>
+                <span class="title-row hero-write" data-write-stage="r2">LIMITE PAS,</span>
+                <span class="title-row title-row--accent hero-write" data-write-stage="r3">IL SE DESSINE.</span>
+              </h1>
+              <p class="hero-desc hero-write" data-write-stage="desc">Du trait de crayon aux fresques murales, du papier à la peau, du croquis rapide aux compositions numériques : chaque surface devient une toile, chaque geste raconte une intention.</p>
+              <div class="hero-actions hero-write" data-write-stage="actions">
+                <a class="btn btn--fill" href="#galerie">Voir les réalisations</a>
+                <a class="btn btn--outline" href="https://wa.me/22897623543?text=Bonjour%20LeRex%20Elike%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noreferrer">Commander une oeuvre</a>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="hero-img-wrap hero-img-wrap--morph" id="heroMorphBox">
+                <canvas id="heroSeqCanvas" width="540" height="911" aria-label="Dessin progressif et portrait de LeRex Elike, artiste visuel togolais"></canvas>
+                <img id="heroFinalPhoto" src="photo/lerexwb.png" alt="LeRex Elike, artiste visuel togolais" width="500" height="500" loading="eager" />
+                <img id="heroStaticImg" src="video/frames/light/f_000.webp" alt="" aria-hidden="true" width="540" height="911" loading="eager" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Discreet Drawing Scroll Prompt & Stage Tracker -->
+          <!-- <div class="hero-scroll-ui" id="heroScrollUI">
+            <div class="hero-draw-meta" aria-hidden="true">
+              <span class="hero-draw-name">LeRex Elike</span>
+              <span class="hero-draw-sep">·</span>
+              <span class="hero-draw-phase" id="heroDrawPhase">Esquisse</span>
+            </div>
+            <div class="hero-progress-bar" aria-hidden="true">
+              <span class="hero-progress-fill" id="heroProgressFill"></span>
+            </div>
+            <button type="button" class="hero-scroll-cue" id="heroScrollCue" aria-label="Faire défiler pour découvrir le dessin">
+              <span>Défiler pour dessiner</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </button>
+          </div>
+        </div> -->
+      </section>
+
+      <!-- ═══════════════════ MARQUEE ═══════════════════ -->
+      <div class="marquee" aria-label="Disciplines artistiques">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>Portrait</span><span class="sep">+</span>
+            <span>Dessin de perspective</span><span class="sep">+</span>
+            <span>Peinture murale</span><span class="sep">+</span>
+            <span>Body painting</span><span class="sep">+</span>
+            <span>Art numérique</span><span class="sep">+</span>
+            <span>Croquis</span><span class="sep">+</span>
+            <span>Ateliers créatifs</span><span class="sep">+</span>
+            <span>Customisation</span><span class="sep">+</span>
+            <span>Peinture sur toile</span><span class="sep">+</span>
+            <span>Stylographie</span><span class="sep">+</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>Portrait</span><span class="sep">+</span>
+            <span>Dessin de perspective</span><span class="sep">+</span>
+            <span>Peinture murale</span><span class="sep">+</span>
+            <span>Body painting</span><span class="sep">+</span>
+            <span>Art numérique</span><span class="sep">+</span>
+            <span>Croquis</span><span class="sep">+</span>
+            <span>Ateliers créatifs</span><span class="sep">+</span>
+            <span>Customisation</span><span class="sep">+</span>
+            <span>Peinture sur toile</span><span class="sep">+</span>
+            <span>Stylographie</span><span class="sep">+</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════ 2. PARCOURS ET VISION ═══════════════════ -->
+      <section class="parcours section" id="parcours">
+        <div class="container parcours-grid">
+          <div class="parcours-main">
+            <div class="section-head" data-anim="fade-up">
+              <p class="label">Parcours et vision</p>
+              <h2>Chaque trait raconte<br/>une intention.</h2>
+            </div>
+            <div class="parcours-text" data-anim="fade-up">
+              <p>Koutoh Elike Kossi David, connu sous le nom de LeRex Elike, développe une pratique artistique fondée sur le dessin, la peinture et la création visuelle dans une logique globale. Son travail s'exprime à travers le portrait, la fresque, la personnalisation et la narration visuelle.</p>
+              <p>Autodidacte, il construit son univers par l'observation, l'expérimentation et la répétition. Chaque projet repose sur une réflexion précise sur la forme, le rythme, la matière et la présence visuelle : un équilibre entre précision graphique et intensité expressive.</p>
+              <p>Son approche se distingue par une grande liberté de création, tout en restant ancrée dans un cadre professionnel, lisible et adapté aux besoins du commanditaire.</p>
+            </div>
+          </div>
+          <div class="parcours-3d-visual" data-anim="fade-up">
+            <div class="canvas-3d-wrap canvas-3d-wrap--pencil">
+              <canvas id="canvasPencil" class="canvas-interactive-3d"></canvas>
+              <div class="canvas-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span>Faites glisser pour faire pivoter en 3D</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════ 3. SAVOIR-FAIRE : UNIVERS ARTISTIQUE SANS FRONTIÈRES ═══════════════════ -->
+      <section class="univers univers-runway" id="univers">
+        <div class="univers-sticky">
+          <div class="container univers-head-wrap">
+            <div class="section-head" data-anim="fade-up">
+              <p class="label">Savoir-faire</p>
+              <h2>Un univers artistique<br/>sans frontières.</h2>
+            </div>
+          </div>
+
+          <div class="univers-viewport" id="universViewport">
+            <div class="disciplines-grid" id="disciplinesTrack">
+              <article class="disc-card">
+                <span class="disc-num">01</span>
+                <div class="disc-body">
+                  <h3>Portraits et dessin réaliste</h3>
+                  <p>Dessin de portrait au crayon, au stylo, réalisme et hyperréalisme. Chaque trait capture la vérité d'un regard, la densité d'une présence et l'intensité expressive d'un visage.</p>
+                </div>
+              </article>
+
+              <article class="disc-card">
+                <span class="disc-num">02</span>
+                <div class="disc-body">
+                  <h3>Dessin en perspective &amp; architecture</h3>
+                  <p>Compositions architecturales, structures, profondeurs et volumes dans l'espace. La géométrie rigoureuse au service de l'émotion visuelle.</p>
+                </div>
+              </article>
+
+              <article class="disc-card">
+                <span class="disc-num">03</span>
+                <div class="disc-body">
+                  <h3>Art numérique &amp; illustration</h3>
+                  <p>Illustration digitale, graphisme conceptuel et création sur palette numérique pour des projets contemporains sans frontières de support.</p>
+                </div>
+              </article>
+
+              <article class="disc-card">
+                <span class="disc-num">04</span>
+                <div class="disc-body">
+                  <h3>Peinture murale &amp; fresques</h3>
+                  <p>Réalisations de grande échelle, métamorphose d'espaces publics et privés, murs narratifs imposant une identité visuelle forte.</p>
+                </div>
+              </article>
+
+              <article class="disc-card">
+                <span class="disc-num">05</span>
+                <div class="disc-body">
+                  <h3>Body painting</h3>
+                  <p>Le corps humain comme toile vivante. Oeuvres éphémères en harmonie avec les courbes, les mouvements et la peau.</p>
+                </div>
+              </article>
+
+              <article class="disc-card">
+                <span class="disc-num">06</span>
+                <div class="disc-body">
+                  <h3>Croquis, doodles &amp; stylographie</h3>
+                  <p>Esquisses instinctives, gribouillage artistique structuré et travail minutieux à l'encre et au stylo à bille.</p>
+                </div>
+              </article>
+
+              <article class="disc-card">
+                <span class="disc-num">07</span>
+                <div class="disc-body">
+                  <h3>Customisation textile &amp; ateliers créatifs</h3>
+                  <p>Personnalisation exclusive d'accessoires, vestes et vêtements pour créer des pièces uniques d'art à porter. Animation d'ateliers et de masterclasses pour transmettre la passion du dessin.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════ 3. GALERIE HORIZONTALE DES VIDÉOS TIKTOK ═══════════════════ -->
+      <section class="videos-gallery section" id="videos">
+        <div class="container">
+          <div class="videos-head" data-anim="fade-up">
+            <div class="videos-head-text">
+              <p class="label">Processus &amp; Mouvement</p>
+              <h2>L'art en action.</h2>
+              <p class="section-sub">Lecture automatique avec son coupé par défaut. Activez le son sur la vidéo de votre choix ou parcourez les créations.</p>
+            </div>
+            <div class="videos-nav-btns" aria-label="Contrôles de défilement horizontal">
+              <button class="v-btn v-btn--prev" id="vPrev" type="button" aria-label="Faire défiler vers la gauche">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              </button>
+              <button class="v-btn v-btn--next" id="vNext" type="button" aria-label="Faire défiler vers la droite">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Single horizontal row (NO vertical stacking) -->
+          <div class="videos-viewport">
+            <div class="videos-track" id="videosTrack">
+              <article class="v-item" data-anim="fade-up" data-tiktok-url="https://vm.tiktok.com/ZSps7KWDG/" data-video-id="7695006884591324448" data-muted="true">
+                <div class="v-card-media">
+                  <div class="v-media-player">
+                    <div class="v-live-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="v-embed-slot">
+                      <iframe src="https://www.tiktok.com/player/v1/7695006884591324448?autoplay=1&mute=1&loop=1" class="v-tiktok-iframe" allow="autoplay; fullscreen; encrypted-media" loading="lazy" title="TikTok LeRex Elike 01"></iframe>
+                    </div>
+                  </div>
+                  <button class="v-sound-btn" type="button" aria-label="Activer le son">
+                    <span class="v-sound-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></span>
+                    <span class="v-sound-text">Son coupé</span>
+                  </button>
+                  <span class="v-pill">TikTok 01</span>
+                </div>
+                <div class="v-card-info">
+                  <strong>Processus artistique</strong>
+                  <a href="https://vm.tiktok.com/ZSps7KWDG/" target="_blank" rel="noreferrer" class="v-direct-link"><span>Ouvrir sur TikTok</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                </div>
+              </article>
+
+              <article class="v-item" data-anim="fade-up" data-tiktok-url="https://vm.tiktok.com/ZSpsvJnbH/" data-video-id="7698849204009028896" data-muted="true">
+                <div class="v-card-media">
+                  <div class="v-media-player">
+                    <div class="v-live-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="v-embed-slot">
+                      <iframe src="https://www.tiktok.com/player/v1/7698849204009028896?autoplay=1&mute=1&loop=1" class="v-tiktok-iframe" allow="autoplay; fullscreen; encrypted-media" loading="lazy" title="TikTok LeRex Elike 02"></iframe>
+                    </div>
+                  </div>
+                  <button class="v-sound-btn" type="button" aria-label="Activer le son">
+                    <span class="v-sound-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></span>
+                    <span class="v-sound-text">Son coupé</span>
+                  </button>
+                  <span class="v-pill">TikTok 02</span>
+                </div>
+                <div class="v-card-info">
+                  <strong>Fresque &amp; création</strong>
+                  <a href="https://vm.tiktok.com/ZSpsvJnbH/" target="_blank" rel="noreferrer" class="v-direct-link"><span>Ouvrir sur TikTok</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                </div>
+              </article>
+
+              <article class="v-item" data-anim="fade-up" data-tiktok-url="https://vm.tiktok.com/ZSps7GnYH/" data-video-id="7700373627866205472" data-muted="true">
+                <div class="v-card-media">
+                  <div class="v-media-player">
+                    <div class="v-live-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="v-embed-slot">
+                      <iframe src="https://www.tiktok.com/player/v1/7700373627866205472?autoplay=1&mute=1&loop=1" class="v-tiktok-iframe" allow="autoplay; fullscreen; encrypted-media" loading="lazy" title="TikTok LeRex Elike 03"></iframe>
+                    </div>
+                  </div>
+                  <button class="v-sound-btn" type="button" aria-label="Activer le son">
+                    <span class="v-sound-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></span>
+                    <span class="v-sound-text">Son coupé</span>
+                  </button>
+                  <span class="v-pill">TikTok 03</span>
+                </div>
+                <div class="v-card-info">
+                  <strong>Portrait au stylo</strong>
+                  <a href="https://vm.tiktok.com/ZSps7GnYH/" target="_blank" rel="noreferrer" class="v-direct-link"><span>Ouvrir sur TikTok</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                </div>
+              </article>
+
+              <article class="v-item" data-anim="fade-up" data-tiktok-url="https://vm.tiktok.com/ZSps7xKWP/" data-video-id="7702825364095044897" data-muted="true">
+                <div class="v-card-media">
+                  <div class="v-media-player">
+                    <div class="v-live-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="v-embed-slot">
+                      <iframe src="https://www.tiktok.com/player/v1/7702825364095044897?autoplay=1&mute=1&loop=1" class="v-tiktok-iframe" allow="autoplay; fullscreen; encrypted-media" loading="lazy" title="TikTok LeRex Elike 04"></iframe>
+                    </div>
+                  </div>
+                  <button class="v-sound-btn" type="button" aria-label="Activer le son">
+                    <span class="v-sound-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></span>
+                    <span class="v-sound-text">Son coupé</span>
+                  </button>
+                  <span class="v-pill">TikTok 04</span>
+                </div>
+                <div class="v-card-info">
+                  <strong>Customisation textile</strong>
+                  <a href="https://vm.tiktok.com/ZSps7xKWP/" target="_blank" rel="noreferrer" class="v-direct-link"><span>Ouvrir sur TikTok</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                </div>
+              </article>
+
+              <article class="v-item" data-anim="fade-up" data-tiktok-url="https://vm.tiktok.com/ZSps7UFW9/" data-video-id="7704119234053279008" data-muted="true">
+                <div class="v-card-media">
+                  <div class="v-media-player">
+                    <div class="v-live-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="v-embed-slot">
+                      <iframe src="https://www.tiktok.com/player/v1/7704119234053279008?autoplay=1&mute=1&loop=1" class="v-tiktok-iframe" allow="autoplay; fullscreen; encrypted-media" loading="lazy" title="TikTok LeRex Elike 05"></iframe>
+                    </div>
+                  </div>
+                  <button class="v-sound-btn" type="button" aria-label="Activer le son">
+                    <span class="v-sound-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></span>
+                    <span class="v-sound-text">Son coupé</span>
+                  </button>
+                  <span class="v-pill">TikTok 05</span>
+                </div>
+                <div class="v-card-info">
+                  <strong>Body painting vivant</strong>
+                  <a href="https://vm.tiktok.com/ZSps7UFW9/" target="_blank" rel="noreferrer" class="v-direct-link"><span>Ouvrir sur TikTok</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                </div>
+              </article>
+
+              <article class="v-item" data-anim="fade-up" data-tiktok-url="https://vm.tiktok.com/ZSps7X3vV/" data-video-id="7653210391811607841" data-muted="true">
+                <div class="v-card-media">
+                  <div class="v-media-player">
+                    <div class="v-live-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="v-embed-slot">
+                      <iframe src="https://www.tiktok.com/player/v1/7653210391811607841?autoplay=1&mute=1&loop=1" class="v-tiktok-iframe" allow="autoplay; fullscreen; encrypted-media" loading="lazy" title="TikTok LeRex Elike 06"></iframe>
+                    </div>
+                  </div>
+                  <button class="v-sound-btn" type="button" aria-label="Activer le son">
+                    <span class="v-sound-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></span>
+                    <span class="v-sound-text">Son coupé</span>
+                  </button>
+                  <span class="v-pill">TikTok 06</span>
+                </div>
+                <div class="v-card-info">
+                  <strong>Perspective &amp; volume</strong>
+                  <a href="https://vm.tiktok.com/ZSps7X3vV/" target="_blank" rel="noreferrer" class="v-direct-link"><span>Ouvrir sur TikTok</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                </div>
+              </article>
+
+              <article class="v-item" data-anim="fade-up" data-tiktok-url="https://vm.tiktok.com/ZSps7XhvA/" data-video-id="7548067978764487959" data-muted="true">
+                <div class="v-card-media">
+                  <div class="v-media-player">
+                    <div class="v-live-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="v-embed-slot">
+                      <iframe src="https://www.tiktok.com/player/v1/7548067978764487959?autoplay=1&mute=1&loop=1" class="v-tiktok-iframe" allow="autoplay; fullscreen; encrypted-media" loading="lazy" title="TikTok LeRex Elike 07"></iframe>
+                    </div>
+                  </div>
+                  <button class="v-sound-btn" type="button" aria-label="Activer le son">
+                    <span class="v-sound-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></span>
+                    <span class="v-sound-text">Son coupé</span>
+                  </button>
+                  <span class="v-pill">TikTok 07</span>
+                </div>
+                <div class="v-card-info">
+                  <strong>Hyperréalisme &amp; trait</strong>
+                  <a href="https://vm.tiktok.com/ZSps7XhvA/" target="_blank" rel="noreferrer" class="v-direct-link"><span>Ouvrir sur TikTok</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                </div>
+              </article>
+
+              <article class="v-item" data-anim="fade-up" data-tiktok-url="https://vm.tiktok.com/ZSps7u2tL/" data-video-id="7705508954503171360" data-muted="true">
+                <div class="v-card-media">
+                  <div class="v-media-player">
+                    <div class="v-live-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="v-embed-slot">
+                      <iframe src="https://www.tiktok.com/player/v1/7705508954503171360?autoplay=1&mute=1&loop=1" class="v-tiktok-iframe" allow="autoplay; fullscreen; encrypted-media" loading="lazy" title="TikTok LeRex Elike 08"></iframe>
+                    </div>
+                  </div>
+                  <button class="v-sound-btn" type="button" aria-label="Activer le son">
+                    <span class="v-sound-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></span>
+                    <span class="v-sound-text">Son coupé</span>
+                  </button>
+                  <span class="v-pill">TikTok 08</span>
+                </div>
+                <div class="v-card-info">
+                  <strong>Custom manette &amp; objet</strong>
+                  <a href="https://vm.tiktok.com/ZSps7u2tL/" target="_blank" rel="noreferrer" class="v-direct-link"><span>Ouvrir sur TikTok</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                </div>
+              </article>
+
+              <article class="v-item" data-anim="fade-up" data-tiktok-url="https://vm.tiktok.com/ZSps7tuCE/" data-video-id="7703890868603735329" data-muted="true">
+                <div class="v-card-media">
+                  <div class="v-media-player">
+                    <div class="v-live-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="v-embed-slot">
+                      <iframe src="https://www.tiktok.com/player/v1/7703890868603735329?autoplay=1&mute=1&loop=1" class="v-tiktok-iframe" allow="autoplay; fullscreen; encrypted-media" loading="lazy" title="TikTok LeRex Elike 09"></iframe>
+                    </div>
+                  </div>
+                  <button class="v-sound-btn" type="button" aria-label="Activer le son">
+                    <span class="v-sound-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></span>
+                    <span class="v-sound-text">Son coupé</span>
+                  </button>
+                  <span class="v-pill">TikTok 09</span>
+                </div>
+                <div class="v-card-info">
+                  <strong>Doodles &amp; carnet</strong>
+                  <a href="https://vm.tiktok.com/ZSps7tuCE/" target="_blank" rel="noreferrer" class="v-direct-link"><span>Ouvrir sur TikTok</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                </div>
+              </article>
+
+              <article class="v-item" data-anim="fade-up" data-tiktok-url="https://vm.tiktok.com/ZSps7VcEy/" data-video-id="7704119234053279008" data-muted="true">
+                <div class="v-card-media">
+                  <div class="v-media-player">
+                    <div class="v-live-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="v-embed-slot">
+                      <iframe src="https://www.tiktok.com/player/v1/7704119234053279008?autoplay=1&mute=1&loop=1" class="v-tiktok-iframe" allow="autoplay; fullscreen; encrypted-media" loading="lazy" title="TikTok LeRex Elike 10"></iframe>
+                    </div>
+                  </div>
+                  <button class="v-sound-btn" type="button" aria-label="Activer le son">
+                    <span class="v-sound-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></span>
+                    <span class="v-sound-text">Son coupé</span>
+                  </button>
+                  <span class="v-pill">TikTok 10</span>
+                </div>
+                <div class="v-card-info">
+                  <strong>Performance murale</strong>
+                  <a href="https://vm.tiktok.com/ZSps7VcEy/" target="_blank" rel="noreferrer" class="v-direct-link"><span>Ouvrir sur TikTok</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════ 4. GALERIE SPHÉRIQUE 3D DES RÉALISATIONS ═══════════════════ -->
+      <section class="galerie section" id="galerie">
+        <div class="container">
+          <div class="section-head" data-anim="fade-up">
+            <p class="label">Réalisations</p>
+            <h2>Chaque œuvre est une conversation.</h2>
+            <p class="section-sub">Explorez les œuvres dans un univers sphérique interactif. Faites tourner le cercle ou cliquez sur une création pour l'admirer en détail.</p>
+          </div>
+
+          <!-- Rotating 3D Textured Sphere Stage -->
+          <div class="sphere-gallery-wrap" data-anim="fade-up">
+            <div class="sphere-stage" id="sphereStage" aria-label="Sphère 3D interactive de réalisations">
+              <canvas id="sphereWebGL" class="sphere-webgl-canvas"></canvas>
+              <div class="sphere-ring" aria-hidden="true"></div>
+              <div class="sphere-cluster" id="sphereCluster">
+                <article class="sphere-card" data-idx="0" tabindex="0" role="button" aria-label="Portrait encadré">
+                  <div class="sphere-card-inner">
+                    <img src="photo/6.webp" alt="Portrait au crayon encadré avec rehauts dorés" loading="lazy" />
+                    <span class="sphere-card-caption">Portrait encadré</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="1" tabindex="0" role="button" aria-label="Face painting">
+                  <div class="sphere-card-inner">
+                    <img src="photo/1.webp" alt="Face painting artistique, crâne expressif" loading="lazy" />
+                    <span class="sphere-card-caption">Face painting</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="2" tabindex="0" role="button" aria-label="Hoodie customisé">
+                  <div class="sphere-card-inner">
+                    <img src="photo/2.webp" alt="Hoodie customisé peint à la main" loading="lazy" />
+                    <span class="sphere-card-caption">Hoodie customisé</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="3" tabindex="0" role="button" aria-label="Manette customisée">
+                  <div class="sphere-card-inner">
+                    <img src="photo/3.webp" alt="Manette customisée peinte en bleu avec éclairs" loading="lazy" />
+                    <span class="sphere-card-caption">Manette customisée</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="4" tabindex="0" role="button" aria-label="Veste peinte">
+                  <div class="sphere-card-inner">
+                    <img src="photo/4.webp" alt="Veste en jean personnalisée avec portrait peint" loading="lazy" />
+                    <span class="sphere-card-caption">Veste peinte</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="5" tabindex="0" role="button" aria-label="Body painting">
+                  <div class="sphere-card-inner">
+                    <img src="photo/5.webp" alt="Body painting dorsal élaboré avec panthères" loading="lazy" />
+                    <span class="sphere-card-caption">Body painting</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="6" tabindex="0" role="button" aria-label="Body art">
+                  <div class="sphere-card-inner">
+                    <img src="photo/7.webp" alt="Body painting dorsal en rouge et bleu" loading="lazy" />
+                    <span class="sphere-card-caption">Body art</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="7" tabindex="0" role="button" aria-label="PS5 customisée">
+                  <div class="sphere-card-inner">
+                    <img src="photo/8.webp" alt="Manette PS5 customisée en rouge et noir avec flacons" loading="lazy" />
+                    <span class="sphere-card-caption">PS5 customisée</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="8" tabindex="0" role="button" aria-label="Sneakers Jujutsu Kaisen">
+                  <div class="sphere-card-inner">
+                    <img src="photo/9.jpg" alt="Sneakers Nike Air Force 1 peintes sur mesure aux motifs Gojo Satoru" loading="lazy" />
+                    <span class="sphere-card-caption">Sneakers Gojo Satoru</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="9" tabindex="0" role="button" aria-label="Veste Shikamaru">
+                  <div class="sphere-card-inner">
+                    <img src="photo/10.jpg" alt="Veste textile kaki peinte à la main représentant Shikamaru Nara" loading="lazy" />
+                    <span class="sphere-card-caption">Veste Shikamaru</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="10" tabindex="0" role="button" aria-label="Jean Eren Jaeger">
+                  <div class="sphere-card-inner">
+                    <img src="photo/11.jpg" alt="Jean denim customisé peint à la main avec portrait expressif de Eren Jaeger" loading="lazy" />
+                    <span class="sphere-card-caption">Jean Eren Jaeger</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="11" tabindex="0" role="button" aria-label="Clé de sol sur toile">
+                  <div class="sphere-card-inner">
+                    <img src="photo/12.jpg" alt="Peinture sur toile noire figurant une clé de sol lumineuse" loading="lazy" />
+                    <span class="sphere-card-caption">Clé de sol sur toile</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="12" tabindex="0" role="button" aria-label="Sneakers Naruto & Jiraiya">
+                  <div class="sphere-card-inner">
+                    <img src="photo/13.jpg" alt="Paire de sneakers personnalisée peinte aux couleurs de Naruto et Jiraiya" loading="lazy" />
+                    <span class="sphere-card-caption">Sneakers Naruto &amp; Jiraiya</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="13" tabindex="0" role="button" aria-label="Veste Madara & Susanoo">
+                  <div class="sphere-card-inner">
+                    <img src="photo/14.jpg" alt="Veste en jean noire customisée avec fresque dorsale de Madara et son Susanoo" loading="lazy" />
+                    <span class="sphere-card-caption">Veste Madara &amp; Susanoo</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="14" tabindex="0" role="button" aria-label="Toile Vegito vs Buu">
+                  <div class="sphere-card-inner">
+                    <img src="photo/15.jpg" alt="Peinture acrylique sur toile sur chevalet illustrant le duel Vegito contre Majin Buu" loading="lazy" />
+                    <span class="sphere-card-caption">Toile Vegito vs Buu</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="15" tabindex="0" role="button" aria-label="Fresque surréaliste">
+                  <div class="sphere-card-inner">
+                    <img src="photo/16.jpg" alt="Fresque murale surréaliste avec horloge fondue et anges portant un sablier" loading="lazy" />
+                    <span class="sphere-card-caption">Fresque surréaliste</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="16" tabindex="0" role="button" aria-label="Veste streetwear">
+                  <div class="sphere-card-inner">
+                    <img src="photo/17.jpg" alt="Veste beige customisée avec motifs street art graphiques et personnages cousus" loading="lazy" />
+                    <span class="sphere-card-caption">Veste streetwear</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="17" tabindex="0" role="button" aria-label="Coque Edward Elric">
+                  <div class="sphere-card-inner">
+                    <img src="photo/18.jpg" alt="Coque de smartphone peinte à la main avec Edward Elric et dorures" loading="lazy" />
+                    <span class="sphere-card-caption">Coque Edward Elric</span>
+                  </div>
+                </article>
+                <article class="sphere-card" data-idx="18" tabindex="0" role="button" aria-label="Veste pop art">
+                  <div class="sphere-card-inner">
+                    <img src="photo/19.jpg" alt="Veste en jean peinte avec portrait pop art d'une femme afro blonde" loading="lazy" />
+                    <span class="sphere-card-caption">Veste pop art</span>
+                  </div>
+                </article>
+                
+              </div>
+            </div>
+
+            <div class="sphere-active-label" id="sphereActiveLabel" aria-live="polite"></div>
+
+            <!-- Hint below matching screenshot: ⟳ GLISSEZ POUR FAIRE TOURNER -->
+            <div class="sphere-hint" aria-hidden="true">
+              <span class="sphere-hint-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8m0 0V3m0 5h-5"/></svg>
+              </span>
+              <span class="sphere-hint-text">GLISSEZ POUR FAIRE TOURNER · CLIQUEZ SUR UNE ŒUVRE</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════ 5. DERNIÈRE SECTION 3D : BOB ROSS PAINTING ═══════════════════ -->
+      <section class="studio-3d section" id="atelier-3d">
+        <div class="container studio-3d-grid">
+          <div class="studio-3d-visual" data-anim="fade-up">
+            <div class="canvas-3d-wrap">
+              <canvas id="canvasPainting" class="canvas-interactive-3d"></canvas>
+              <div class="canvas-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span>Faites glisser pour faire pivoter en 3D</span>
+              </div>
+            </div>
+          </div>
+          <div class="studio-3d-info" data-anim="fade-up">
+            <p class="label">Matière &amp; Espace</p>
+            <h2>L'Atelier en trois dimensions.</h2>
+            <p class="studio-3d-desc">
+              De la surface plane au volume, la création artistique prend corps. Manipulez le chevalet et la toile avec votre curseur ou votre doigt pour explorer les perspectives, la matière picturale et les angles de vue sous toutes leurs dimensions.
+            </p>
+            <div class="studio-3d-badges">
+              <span>Chevalet d'atelier</span>
+              <span>Modèle GLB interactif</span>
+              <span>Manipulation 360°</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════ DÉFIS & VISION CRÉATIVE ═══════════════════ -->
+      <section class="parcours-vision section" id="vision">
+        <div class="container">
+          <div class="parcours-lower-grid">
+            <div class="parcours-explore" data-anim="fade-up">
+              <p class="label">En cours d'exploration</p>
+              <h3>Prochains défis créatifs</h3>
+              <ul>
+                <li>Mosaïque</li>
+                <li>Art numérique avancé</li>
+                <li>Pyroart / pyrogravure artistique</li>
+              </ul>
+            </div>
+            <aside class="parcours-card" data-anim="fade-up">
+              <p class="label">Approche</p>
+              <h3>Création structurée</h3>
+              <p>Portraits, fresques, projets personnalisés et ateliers créatifs, conçus pour un rendu clair, singulier et durable.</p>
+            </aside>
+          </div>
+          <div class="parcours-sig parcours-sig--center" data-anim="fade-up">
+            <span class="sig-name">LeRex Elike</span>
+            <span class="sig-sub">Artiste visuel, Lomé, Togo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════ PRESTATIONS ═══════════════════ -->
+      <section class="prestations section" id="prestations">
+        <div class="container">
+          <div class="section-head" data-anim="fade-up">
+            <p class="label">Collaborations</p>
+            <h2>Chaque projet commence<br/>par une conversation.</h2>
+          </div>
+          <div class="prest-grid">
+            <article class="prest prest--lg" data-anim="fade-up">
+              <span class="prest-num">01</span>
+              <h3>Commandes de portraits</h3>
+              <p>Portraits au crayon, au stylo, réalistes ou hyperréalistes. Sur commande, à partir d'une photo ou en séance.</p>
+            </article>
+            <article class="prest" data-anim="fade-up">
+              <span class="prest-num">02</span>
+              <h3>Illustrations et créations numériques</h3>
+              <p>Illustrations digitales, designs graphiques, visuels créatifs pour tout support.</p>
+            </article>
+            <article class="prest" data-anim="fade-up">
+              <span class="prest-num">03</span>
+              <h3>Réalisations murales</h3>
+              <p>Fresques, peintures murales, transformations d'espaces en surfaces narratives et visuelles.</p>
+            </article>
+            <article class="prest" data-anim="fade-up">
+              <span class="prest-num">04</span>
+              <h3>Body painting</h3>
+              <p>Peinture sur corps, performances visuelles, art éphémère vivant.</p>
+            </article>
+            <article class="prest" data-anim="fade-up">
+              <span class="prest-num">05</span>
+              <h3>Ateliers et interventions</h3>
+              <p>Animation d'ateliers créatifs, workshops de dessin, interventions artistiques pour groupes et événements.</p>
+            </article>
+            <article class="prest prest--lg" data-anim="fade-up">
+              <span class="prest-num">06</span>
+              <h3>Projets artistiques personnalisés</h3>
+              <p>Customisation d'accessoires et de vêtements, peinture sur toile, projets créatifs sur mesure selon vos idées et envies.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════ CONTACT ═══════════════════ -->
+      <section class="contact section" id="contact">
+        <div class="container contact-grid">
+          <div class="contact-main" data-anim="fade-up">
+            <p class="label">Contact</p>
+            <h2>Envie de collaborer ?</h2>
+            <p class="contact-desc">Pour une commission, une fresque, un portrait ou un atelier : LeRex Elike accompagne les projets visuels ambitieux, les commandes personnalisées et les collaborations artistiques.</p>
+            <a class="btn btn--fill btn--lg" href="https://wa.me/22897623543?text=Bonjour%20LeRex%20Elike%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noreferrer" aria-label="Passer une commande sur WhatsApp">Passer une commande</a>
+          </div>
+          <div class="contact-links" data-anim="fade-up">
+            <a class="c-card" href="https://www.instagram.com/lerex_elike_art?dlrf=azVld3MwcnhzMDh2" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1"/></svg>
+              <strong>Instagram</strong><span>@lerex_elike_art</span>
+            </a>
+            <a class="c-card" href="https://vm.tiktok.com/ZS9fWefPQ4xvS-8gDSK/" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5c.7 1.7 2.1 2.8 4.1 3.1v2.6c-1.7 0-3.2-.4-4.5-1.3v5.7c0 2.8-2.3 5.1-5.1 5.1S4 16.9 4 14.1 6.3 9 9.1 9c.3 0 .7 0 1 .1v2.7c-.3-.1-.6-.1-1-.1-1.4 0-2.5 1.1-2.5 2.5S7.7 16.8 9.1 16.8s2.5-1.1 2.5-2.5V4.5h2.9Z"/></svg>
+              <strong>TikTok</strong><span>Voir les vidéos</span>
+            </a>
+            <a class="c-card" href="https://tr.ee/Gx_zty8RAy" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2v7h3l-5 7v-7h-3l5-7Z"/></svg>
+              <strong>Linktree</strong><span>Tous les liens</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand"><span class="brand-main">LeRex</span><span class="brand-accent">Elike</span></div>
+        <p class="footer-copy">Koutoh Elike Kossi David</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/lerex_elike_art?dlrf=azVld3MwcnhzMDh2" target="_blank" rel="noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a>
+          <a href="https://vm.tiktok.com/ZS9fWefPQ4xvS-8gDSK/" target="_blank" rel="noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14.5 4.5c.7 1.7 2.1 2.8 4.1 3.1v2.6c-1.7 0-3.2-.4-4.5-1.3v5.7c0 2.8-2.3 5.1-5.1 5.1S4 16.9 4 14.1 6.3 9 9.1 9c.3 0 .7 0 1 .1v2.7c-.3-.1-.6-.1-1-.1-1.4 0-2.5 1.1-2.5 2.5S7.7 16.8 9.1 16.8s2.5-1.1 2.5-2.5V4.5h2.9Z"/></svg></a>
+          <a href="https://tr.ee/Gx_zty8RAy" target="_blank" rel="noreferrer" aria-label="Linktree"><svg viewBox="0 0 24 24"><path d="M13.5 2v7h3l-5 7v-7h-3l5-7Z"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ═══════════════════ LIGHTBOX ═══════════════════ -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+      <button class="lb-close" type="button" aria-label="Fermer">
+        <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="lb-prev" type="button" aria-label="Image précédente">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </button>
+      <button class="lb-next" type="button" aria-label="Image suivante">
+        <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </button>
+      <div class="lb-stage">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="lb-caption" id="lbCaption"></div>
+      <div class="lb-counter" id="lbCounter"></div>
+    </div>
+
+    <!-- TikTok Official Embed Script -->
+    <script async src="https://www.tiktok.com/embed.js"></script>
+
+    <!-- Embedded 3D Models & Sphere Textures (Zero CORS, 100% offline compatibility) -->
+    <script src="models_data.js" defer></script>
+    <script src="sphere_textures.js" defer></script>
+
+    <!-- Libraries: Three.js + GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>
