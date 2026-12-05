@@ -1760,20 +1760,21 @@ body.dark .footer {
 }
 
 .footer-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.2rem;
-  flex-wrap: wrap
+  gap: 1rem;
 }
 
 /* Footer brand: clean text */
 .footer-brand {
+  justify-self: start;
   display: inline-flex;
   align-items: baseline;
   gap: .2rem;
   border: none;
-  background: none
+  background: none;
+  white-space: nowrap;
 }
 
 .footer-brand .brand-main {
@@ -1785,11 +1786,14 @@ body.dark .footer {
 }
 
 .footer-copy {
+  justify-self: center;
+  text-align: center;
   font-size: .78rem;
   color: var(--muted)
 }
 
 .footer-socials {
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: .7rem
@@ -2216,6 +2220,26 @@ body.dark .footer {
     grid-template-columns: 1fr;
     gap: clamp(1.4rem, 3vw, 2rem)
   }
+
+  .contact-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.5rem, 2.2vw, 1rem);
+  }
+
+  .c-card {
+    aspect-ratio: 1 / 1;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(.55rem, 2.2vw, 1.1rem) clamp(.35rem, 1.5vw, .75rem);
+    gap: .28rem;
+    min-width: 0;
+  }
+
+  .c-card:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* ═══════════════════ RESPONSIVE: MOBILE (< 760px) ═══════════════════ */
@@ -2335,10 +2359,64 @@ body.dark .footer {
     grid-column: span 1
   }
 
+  .c-card svg {
+    width: clamp(1rem, 4.4vw, 1.25rem);
+    height: clamp(1rem, 4.4vw, 1.25rem);
+    margin-bottom: .1rem
+  }
+
+  .c-card strong {
+    font-size: clamp(.72rem, 3.2vw, .86rem);
+    line-height: 1.2
+  }
+
+  .c-card span {
+    font-size: clamp(.56rem, 2.2vw, .72rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%
+  }
+
+  .footer {
+    padding: 1.15rem 0 1.45rem
+  }
+
   .footer-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .8rem
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: .35rem
+  }
+
+  .footer-brand .brand-main {
+    font-size: clamp(.78rem, 3.4vw, .95rem)
+  }
+
+  .footer-brand .brand-accent {
+    font-size: clamp(.68rem, 2.9vw, .82rem)
+  }
+
+  .footer-copy {
+    font-size: clamp(.58rem, 2.4vw, .74rem);
+    line-height: 1.2
+  }
+
+  .footer-socials {
+    gap: .2rem
+  }
+
+  .footer-socials a {
+    width: 1.5rem;
+    height: 1.5rem
+  }
+
+  .footer-socials a:last-child {
+    margin-right: -.22rem
+  }
+
+  .footer-socials svg {
+    width: 1.05rem;
+    height: 1.05rem
   }
 
   .lb-prev,
