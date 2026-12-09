@@ -98,7 +98,7 @@ html {
 
 body {
   font-family: var(--font);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--ink);
   background: var(--bg);
@@ -173,7 +173,7 @@ h3 {
 }
 
 .label {
-  font-size: .7rem;
+  font-size: .7625rem;
   font-weight: 600;
   letter-spacing: .2em;
   text-transform: uppercase;
@@ -187,7 +187,7 @@ h3 {
 }
 
 .section-sub {
-  font-size: clamp(.92rem, 1.1vw, 1.05rem);
+  font-size: clamp(.9825rem, calc(1.1vw + 1px), 1.1125rem);
   color: var(--muted);
   line-height: 1.6;
   margin-top: .6rem
@@ -360,7 +360,7 @@ body.dark .header {
 }
 
 .nav-menu a {
-  font-size: .82rem;
+  font-size: .8825rem;
   font-weight: 500;
   color: var(--ink-soft);
   position: relative;
@@ -513,7 +513,7 @@ html.js-hero-seq .hero-actions.hero-write {
 }
 
 .hero-label {
-  font-size: .68rem;
+  font-size: .7425rem;
   font-weight: 600;
   letter-spacing: .22em;
   text-transform: uppercase;
@@ -540,7 +540,7 @@ html.js-hero-seq .hero-actions.hero-write {
 
 .hero-desc {
   max-width: 490px;
-  font-size: clamp(.88rem, 1.0vw, 0.98rem);
+  font-size: clamp(.9425rem, calc(1.0vw + 1px), 1.0425rem);
   color: var(--muted);
   line-height: 1.68;
 }
@@ -622,7 +622,7 @@ html.js-hero-seq.hero-seq-ready .hero-img-wrap--morph {
   justify-content: center;
   min-height: 48px;
   padding: .7rem 1.5rem;
-  font-size: .85rem;
+  font-size: .9125rem;
   font-weight: 600;
   letter-spacing: .01em;
   transition: transform .2s var(--ease), box-shadow .2s, background .2s, border-color .2s;
@@ -653,7 +653,7 @@ body.dark .btn--outline {
 .btn--lg {
   min-height: 54px;
   padding: .85rem 1.8rem;
-  font-size: .95rem
+  font-size: 1.0125rem
 }
 
 .btn:hover,
@@ -700,7 +700,7 @@ body.dark .marquee {
 
 .marquee-group span {
   padding: 0 1rem;
-  font-size: clamp(.82rem, 1.1vw, 1rem);
+  font-size: clamp(.8825rem, calc(1.1vw + 1px), 1.0625rem);
   font-weight: 400;
   font-style: italic;
   color: var(--muted);
@@ -807,7 +807,7 @@ body.dark .disc-card {
 
 .disc-body p {
   color: var(--muted);
-  font-size: .84rem;
+  font-size: .9025rem;
   line-height: 1.55
 }
 
@@ -1031,7 +1031,7 @@ body.dark .v-item {
   color: #F1EEE7;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.7825rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s var(--ease);
@@ -1069,7 +1069,7 @@ body.dark .v-item {
   top: .8rem;
   left: .8rem;
   padding: .22rem .55rem;
-  font-size: .65rem;
+  font-size: .7125rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -1091,12 +1091,12 @@ body.dark .v-item {
 }
 
 .v-card-info strong {
-  font-size: .9rem;
+  font-size: .9625rem;
   font-weight: 600
 }
 
 .v-direct-link {
-  font-size: .76rem;
+  font-size: .8225rem;
   color: var(--pigment);
   font-weight: 600;
   transition: opacity 0.2s;
@@ -1266,7 +1266,7 @@ body.dark .sphere-card {
   left: 0;
   right: 0;
   padding: .45rem .6rem;
-  font-size: .72rem;
+  font-size: .7825rem;
   font-weight: 600;
   letter-spacing: .02em;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
@@ -1279,7 +1279,7 @@ body.dark .sphere-card {
 .sphere-active-label {
   min-height: 1.45rem;
   margin-top: .75rem;
-  font-size: .82rem;
+  font-size: .8825rem;
   font-weight: 600;
   letter-spacing: .06em;
   color: var(--ink);
@@ -1303,7 +1303,7 @@ body.dark .sphere-card {
   gap: .65rem;
   margin-top: .5rem;
   color: var(--pigment);
-  font-size: .76rem;
+  font-size: .8225rem;
   font-weight: 700;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -1393,7 +1393,7 @@ body.dark .canvas-3d-wrap {
   align-items: center;
   gap: .4rem;
   padding: .35rem .75rem;
-  font-size: .72rem;
+  font-size: .7825rem;
   letter-spacing: .04em;
   background: rgba(23, 23, 23, .78);
   color: #F1EEE7;
@@ -1412,7 +1412,7 @@ body.dark .canvas-3d-wrap {
 
 .studio-3d-desc {
   color: var(--muted);
-  font-size: clamp(.92rem, 1.15vw, 1.05rem);
+  font-size: clamp(.9825rem, calc(1.15vw + 1px), 1.1125rem);
   line-height: 1.7;
   margin-bottom: 1.5rem
 }
@@ -1425,7 +1425,7 @@ body.dark .canvas-3d-wrap {
 
 .studio-3d-badges span {
   padding: .35rem .8rem;
-  font-size: .75rem;
+  font-size: .8125rem;
   font-weight: 500;
   border: 1px solid var(--line);
   background: var(--bg);
@@ -1470,7 +1470,7 @@ body.dark .parcours {
 }
 
 .parcours-text p {
-  font-size: clamp(.95rem, 1.2vw, 1.08rem);
+  font-size: clamp(1.0125rem, calc(1.2vw + 1px), 1.1425rem);
   color: var(--muted);
   line-height: 1.72;
   margin-bottom: 1.1rem
@@ -1512,7 +1512,7 @@ body.dark .parcours-vision {
 .parcours-explore li {
   position: relative;
   padding-left: 1.1rem;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   color: var(--ink-soft);
 }
 
@@ -1551,7 +1551,7 @@ body.dark .parcours-card {
 
 .parcours-card p:last-child {
   color: var(--muted);
-  font-size: .9rem;
+  font-size: .9625rem;
   line-height: 1.6
 }
 
@@ -1583,7 +1583,7 @@ body.dark .parcours-card {
 
 .parcours-sig--center .sig-sub {
   display: block;
-  font-size: clamp(.78rem, 1.1vw, .9rem);
+  font-size: clamp(.8425rem, calc(1.1vw + 1px), .9625rem);
   color: var(--muted);
   margin-top: .3rem;
   letter-spacing: .06em;
@@ -1600,7 +1600,7 @@ body.dark .parcours-card {
 
 .sig-sub {
   display: block;
-  font-size: .78rem;
+  font-size: .8425rem;
   color: var(--muted);
   margin-top: .2rem;
   letter-spacing: .04em;
@@ -1661,7 +1661,7 @@ body.dark .prest-num {
 
 .prest p {
   color: var(--muted);
-  font-size: .88rem;
+  font-size: .9425rem;
   line-height: 1.55
 }
 
@@ -1685,7 +1685,7 @@ body.dark .prest-num {
 
 .contact-desc {
   color: var(--muted);
-  font-size: clamp(.92rem, 1.15vw, 1.05rem);
+  font-size: clamp(.9825rem, calc(1.15vw + 1px), 1.1125rem);
   line-height: 1.72;
   max-width: 520px
 }
@@ -1738,12 +1738,12 @@ body.dark .c-card {
 }
 
 .c-card strong {
-  font-size: .9rem;
+  font-size: .9625rem;
   font-weight: 600
 }
 
 .c-card span {
-  font-size: .78rem;
+  font-size: .8425rem;
   color: var(--muted)
 }
 
@@ -1788,7 +1788,7 @@ body.dark .footer {
 .footer-copy {
   justify-self: center;
   text-align: center;
-  font-size: .78rem;
+  font-size: .8425rem;
   color: var(--muted)
 }
 
@@ -1932,7 +1932,7 @@ body.dark .footer {
   bottom: 1.5rem;
   left: 50%;
   transform: translateX(-50%);
-  font-size: .85rem;
+  font-size: .9125rem;
   color: rgba(241, 238, 231, .7);
   text-align: center;
 }
@@ -1941,7 +1941,7 @@ body.dark .footer {
   position: absolute;
   top: 1.5rem;
   left: 1.5rem;
-  font-size: .72rem;
+  font-size: .7825rem;
   color: rgba(241, 238, 231, .5);
   letter-spacing: .1em;
 }
@@ -2076,7 +2076,7 @@ body.dark .footer {
   .nav-menu a {
     width: 100%;
     padding: .5rem .2rem;
-    font-size: .92rem
+    font-size: .9825rem
   }
 
   .nav-menu a::after {
@@ -2158,7 +2158,7 @@ body.dark .footer {
     order: 4;
     margin-bottom: .8rem;
     max-width: 100%;
-    font-size: .86rem;
+    font-size: .9225rem;
     line-height: 1.55
   }
 
@@ -2298,7 +2298,7 @@ body.dark .footer {
   }
 
   .hero-desc {
-    font-size: .82rem;
+    font-size: .8825rem;
     line-height: 1.48;
     margin-bottom: .5rem
   }
@@ -2306,7 +2306,7 @@ body.dark .footer {
   .hero-actions .btn {
     min-height: 42px;
     padding: .55rem 1.05rem;
-    font-size: .8rem
+    font-size: .8625rem
   }
 
   .disciplines-grid {
@@ -2330,7 +2330,7 @@ body.dark .footer {
 
   .sphere-active-label {
     margin-top: .55rem;
-    font-size: .76rem
+    font-size: .8225rem
   }
 
   .sphere-card {
@@ -2344,7 +2344,7 @@ body.dark .footer {
 
   .sphere-hint {
     margin-top: .45rem;
-    font-size: .7rem
+    font-size: .7625rem
   }
 
   .v-item {
@@ -2366,12 +2366,12 @@ body.dark .footer {
   }
 
   .c-card strong {
-    font-size: clamp(.72rem, 3.2vw, .86rem);
+    font-size: clamp(.7825rem, calc(3.2vw + 1px), .9225rem);
     line-height: 1.2
   }
 
   .c-card span {
-    font-size: clamp(.56rem, 2.2vw, .72rem);
+    font-size: clamp(.6225rem, calc(2.2vw + 1px), .7825rem);
     line-height: 1.25;
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -2397,7 +2397,7 @@ body.dark .footer {
   }
 
   .footer-copy {
-    font-size: clamp(.58rem, 2.4vw, .74rem);
+    font-size: clamp(.6425rem, calc(2.4vw + 1px), .8025rem);
     line-height: 1.2
   }
 

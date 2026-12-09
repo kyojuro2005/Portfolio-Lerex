@@ -222,7 +222,7 @@
         }
       }
 
-      // Cross-dissolve cleanly under peak morph blur directly into authentic photo/lerexwb.png
+      // Cross-dissolve cleanly under peak morph blur directly into authentic photo/lerexwb.webp
       var photoBlend = easeInOutCubic(rangeProgress(mVal, 0.08, 0.58));
       if (canvas) {
         canvas.style.opacity = String(1 - photoBlend);
