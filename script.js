@@ -502,7 +502,7 @@
       cursor.style.top = cy + 'px';
       requestAnimationFrame(loopCursor);
     })();
-    document.querySelectorAll('a, button, .sphere-card, .sphere-stage, .g-item, .v-item, .disc-card, .prest, .c-card, .canvas-3d-wrap').forEach(function (el) {
+    document.querySelectorAll('a, button, .sphere-card, .sphere-stage, .funnel-pin, .lb-stage img, .g-item, .v-item, .disc-card, .prest, .canvas-3d-wrap').forEach(function (el) {
       el.addEventListener('mouseenter', function () { cursor.classList.add('hovering'); });
       el.addEventListener('mouseleave', function () { cursor.classList.remove('hovering'); });
     });
@@ -522,7 +522,14 @@
       var target = document.querySelector(id);
       if (target) {
         e.preventDefault();
-        var off = header ? (id === '#univers' ? header.offsetHeight : header.offsetHeight + 16) : 68;
+        var off = 0;
+        if (id === '#univers') {
+          off = header ? header.offsetHeight : 64;
+        } else if (id === '#galerie') {
+          off = 0;
+        } else {
+          off = header ? header.offsetHeight + 16 : 68;
+        }
         window.scrollTo({
           top: target.getBoundingClientRect().top + window.scrollY - off,
           behavior: 'smooth'
@@ -690,7 +697,7 @@
     });
   });
 
-  /* ═══════════════════ 8. LIGHTBOX POUR LES 8 ŒUVRES ORIGINALES ═══════════════════ */
+  /* ═══════════════════ 8. LIGHTBOX AVEC EFFET DÉCOLLEMENT / RETOUR AU GLOBE ═══════════════════ */
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lbImg');
   var lbCaption = document.getElementById('lbCaption');
@@ -700,13 +707,130 @@
   var lbNext = document.querySelector('.lb-next');
   var gItems = Array.from(document.querySelectorAll('.sphere-card, .g-item'));
   var currentIdx = 0;
+  var lbBusy = false;
+  var activeFlyAnim = null;
+  var activeGhost = null;
+
+  var galleryBridge = {
+    sphere: null,
+    funnel: null,
+    getOriginRect: function (idx) {
+      if (this.funnel && this.funnel.isActive()) {
+        var fRect = this.funnel.getPinOriginRect(idx);
+        if (fRect) return fRect;
+      }
+      if (this.sphere && this.sphere.isReady()) {
+        var sRect = this.sphere.getTileMetrics(idx);
+        if (sRect) return sRect;
+      }
+      var item = gItems[idx];
+      if (!item) return null;
+      var img = item.querySelector('img');
+      if (!img) return null;
+      var r = img.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      return {
+        left: r.left,
+        top: r.top,
+        width: r.width,
+        height: r.height,
+        centerX: r.left + r.width * 0.5,
+        centerY: r.top + r.height * 0.5,
+        rotXDeg: 0,
+        rotYDeg: 0,
+        borderRadius: 16,
+        front: true,
+        source: 'dom'
+      };
+    },
+    setDetachedCard: function (idx) {
+      if (this.sphere) this.sphere.setDetachedTile(idx);
+      if (this.funnel) this.funnel.setInspectedCard(idx);
+    },
+    focusCard: function (idx) {
+      if (this.sphere && (!this.funnel || !this.funnel.isActive())) {
+        this.sphere.focusTile(idx);
+      }
+    }
+  };
+
+  function cleanupGhost() {
+    if (activeFlyAnim) {
+      try { activeFlyAnim.cancel(); } catch (err) { /* ignore */ }
+      activeFlyAnim = null;
+    }
+    if (activeGhost && activeGhost.parentNode) {
+      activeGhost.parentNode.removeChild(activeGhost);
+    }
+    activeGhost = null;
+  }
+
+  function animatePeelOpen(origin) {
+    if (!lbImg || prefersReduced || !origin || typeof lbImg.animate !== 'function') {
+      lbImg.style.opacity = '1';
+      return;
+    }
+    var dest = lbImg.getBoundingClientRect();
+    if (!dest.width || !dest.height) {
+      lbImg.style.opacity = '1';
+      return;
+    }
+    var dx = origin.centerX - (dest.left + dest.width * 0.5);
+    var dy = origin.centerY - (dest.top + dest.height * 0.5);
+    var sc = Math.max(0.08, Math.min(1, Math.max(origin.width, origin.height) / Math.max(dest.width, dest.height, 1)));
+    var rx = origin.rotXDeg || 0;
+    var ry = origin.rotYDeg || 0;
+    var radStart = Math.round((origin.borderRadius || 16) / sc) + 'px';
+    var scMid = sc + (1 - sc) * 0.34;
+
+    lbImg.style.opacity = '1';
+    if (activeFlyAnim) {
+      try { activeFlyAnim.cancel(); } catch (err) { /* ignore */ }
+    }
+    activeFlyAnim = lbImg.animate(
+      [
+        {
+          transform: 'perspective(1100px) translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) scale(' + sc.toFixed(4) + ')',
+          borderRadius: radStart,
+          opacity: origin.front ? 1 : 0.35
+        },
+        {
+          transform: 'perspective(1100px) translate3d(' + (dx * 0.56).toFixed(1) + 'px, ' + (dy * 0.56 - 16).toFixed(1) + 'px, 40px) rotateX(' + (rx * 0.45).toFixed(1) + 'deg) rotateY(' + (ry * 0.45).toFixed(1) + 'deg) scale(' + scMid.toFixed(4) + ')',
+          borderRadius: '18px',
+          opacity: 1,
+          offset: 0.28
+        },
+        {
+          transform: 'perspective(1100px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) scale(1)',
+          borderRadius: '6px',
+          opacity: 1
+        }
+      ],
+      {
+        duration: 490,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'none'
+      }
+    );
+    activeFlyAnim.onfinish = function () {
+      activeFlyAnim = null;
+    };
+  }
 
   function openLB(idx) {
-    currentIdx = idx;
     var item = gItems[idx];
-    if (!item) return;
+    if (!item || !lb || !lbImg) return;
+    cleanupGhost();
+    lbBusy = false;
+    currentIdx = idx;
+
     var img = item.querySelector('img');
     var cap = item.querySelector('.sphere-card-caption') || item.querySelector('figcaption strong');
+    var origin = galleryBridge.getOriginRect(idx);
+
+    galleryBridge.setDetachedCard(idx);
+
+    lbImg.style.opacity = '0';
     lbImg.src = img.src;
     lbImg.alt = img.alt;
     lbCaption.textContent = cap ? cap.textContent : '';
@@ -714,23 +838,153 @@
     lb.classList.add('open');
     lb.setAttribute('aria-hidden', 'false');
     body.style.overflow = 'hidden';
+
+    var launched = false;
+    function startOpenAnim() {
+      if (launched) return;
+      launched = true;
+      requestAnimationFrame(function () {
+        animatePeelOpen(origin);
+      });
+    }
+
+    if (lbImg.complete && lbImg.naturalWidth > 0) {
+      startOpenAnim();
+    } else {
+      lbImg.onload = startOpenAnim;
+      setTimeout(startOpenAnim, 160);
+    }
   }
 
   function closeLB() {
+    if (!lb || !lb.classList.contains('open') || lbBusy) return;
+    var dest = lbImg ? lbImg.getBoundingClientRect() : null;
+    var returnTarget = galleryBridge.getOriginRect(currentIdx);
+
+    if (prefersReduced || !dest || !dest.width || !returnTarget || typeof document.createElement('img').animate !== 'function') {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+      body.style.overflow = '';
+      if (lbImg) {
+        lbImg.src = '';
+        lbImg.style.opacity = '';
+      }
+      galleryBridge.setDetachedCard(-1);
+      return;
+    }
+
+    lbBusy = true;
+    cleanupGhost();
+
+    var ghost = document.createElement('img');
+    ghost.className = 'lb-fly-ghost';
+    ghost.src = lbImg.src;
+    ghost.alt = lbImg.alt || '';
+    ghost.style.left = dest.left.toFixed(1) + 'px';
+    ghost.style.top = dest.top.toFixed(1) + 'px';
+    ghost.style.width = dest.width.toFixed(1) + 'px';
+    ghost.style.height = dest.height.toFixed(1) + 'px';
+    ghost.style.borderRadius = '6px';
+    document.body.appendChild(ghost);
+    activeGhost = ghost;
+
+    lbImg.style.opacity = '0';
     lb.classList.remove('open');
     lb.setAttribute('aria-hidden', 'true');
-    body.style.overflow = '';
-    lbImg.src = '';
+
+    var dx = returnTarget.centerX - (dest.left + dest.width * 0.5);
+    var dy = returnTarget.centerY - (dest.top + dest.height * 0.5);
+    var sc = Math.max(0.06, Math.min(1, Math.max(returnTarget.width, returnTarget.height) / Math.max(dest.width, dest.height, 1)));
+    var rx = returnTarget.rotXDeg || 0;
+    var ry = returnTarget.rotYDeg || 0;
+    var radEnd = Math.round((returnTarget.borderRadius || 16) / sc) + 'px';
+    var scMid = sc + (1 - sc) * 0.36;
+
+    activeFlyAnim = ghost.animate(
+      [
+        {
+          transform: 'perspective(1100px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) scale(1)',
+          borderRadius: '6px',
+          opacity: 1
+        },
+        {
+          transform: 'perspective(1100px) translate3d(' + (dx * 0.68).toFixed(1) + 'px, ' + (dy * 0.68 - 10).toFixed(1) + 'px, 24px) rotateX(' + (rx * 0.65).toFixed(1) + 'deg) rotateY(' + (ry * 0.65).toFixed(1) + 'deg) scale(' + scMid.toFixed(4) + ')',
+          borderRadius: Math.round((returnTarget.borderRadius || 16) / scMid) + 'px',
+          opacity: 1,
+          offset: 0.72
+        },
+        {
+          transform: 'perspective(1100px) translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) scale(' + sc.toFixed(4) + ')',
+          borderRadius: radEnd,
+          opacity: returnTarget.front ? 1 : 0
+        }
+      ],
+      {
+        duration: 450,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'forwards'
+      }
+    );
+
+    activeFlyAnim.onfinish = function () {
+      cleanupGhost();
+      galleryBridge.setDetachedCard(-1);
+      body.style.overflow = '';
+      if (lbImg) {
+        lbImg.src = '';
+        lbImg.style.opacity = '';
+      }
+      lbBusy = false;
+    };
   }
 
   function navLB(dir) {
+    if (lbBusy) return;
     currentIdx = (currentIdx + dir + gItems.length) % gItems.length;
-    openLB(currentIdx);
+    var item = gItems[currentIdx];
+    if (!item || !lbImg) return;
+    var img = item.querySelector('img');
+    var cap = item.querySelector('.sphere-card-caption') || item.querySelector('figcaption strong');
+
+    galleryBridge.setDetachedCard(currentIdx);
+    galleryBridge.focusCard(currentIdx);
+
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbImg.style.opacity = '1';
+    lbCaption.textContent = cap ? cap.textContent : '';
+    lbCounter.textContent = (currentIdx + 1) + ' / ' + gItems.length;
+
+    if (!prefersReduced && typeof lbImg.animate === 'function') {
+      if (activeFlyAnim) {
+        try { activeFlyAnim.cancel(); } catch (err) { /* ignore */ }
+      }
+      activeFlyAnim = lbImg.animate(
+        [
+          { transform: 'translateX(' + (dir * 32) + 'px) scale(0.96)', opacity: 0.25 },
+          { transform: 'translateX(0px) scale(1)', opacity: 1 }
+        ],
+        { duration: 240, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+      );
+      activeFlyAnim.onfinish = function () { activeFlyAnim = null; };
+    }
   }
 
+  var lbTouchSwiped = false;
   if (lbClose) lbClose.addEventListener('click', closeLB);
   if (lbPrev) lbPrev.addEventListener('click', function () { navLB(-1); });
   if (lbNext) lbNext.addEventListener('click', function () { navLB(1); });
+  if (lbImg) {
+    lbImg.setAttribute('title', 'Cliquez pour replacer sur le globe');
+    lbImg.addEventListener('click', function (e) {
+      if (lbTouchSwiped) {
+        lbTouchSwiped = false;
+        return;
+      }
+      e.stopPropagation();
+      closeLB();
+    });
+  }
   if (lb) lb.addEventListener('click', function (e) { if (e.target === lb) closeLB(); });
 
   document.addEventListener('keydown', function (e) {
@@ -742,10 +996,16 @@
 
   if (lb) {
     var swipeStartX = 0;
-    lb.addEventListener('touchstart', function (e) { swipeStartX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchstart', function (e) {
+      lbTouchSwiped = false;
+      swipeStartX = e.touches[0].clientX;
+    }, { passive: true });
     lb.addEventListener('touchend', function (e) {
       var diff = swipeStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 50) navLB(diff > 0 ? 1 : -1);
+      if (Math.abs(diff) > 50) {
+        lbTouchSwiped = true;
+        navLB(diff > 0 ? 1 : -1);
+      }
     });
   }
 
@@ -1127,6 +1387,8 @@
     // State & Matrices
     var rotY = 0.25;
     var rotX = -0.14;
+    var targetFocusRotY = null;
+    var targetFocusRotX = null;
     var velY = 0;
     var velX = 0;
     var autoSpinSpeed = prefersReduced ? 0 : 0.0028;
@@ -1134,6 +1396,9 @@
     var hasMoved = false;
     var isInView = true;
     var hoveredIdx = -1;
+    var detachedTileIdx = -1;
+    var allTilesDetached = false;
+    var scrollFrozen = false;
     var startX = 0, startY = 0, lastX = 0, lastY = 0;
     var activeLabel = document.getElementById('sphereActiveLabel');
 
@@ -1198,6 +1463,7 @@
 
     // Exact ray-sphere picking matching M = RotX(rotX) * RotY(rotY)
     function pickTile(clientX, clientY) {
+      if (allTilesDetached || detachedTileIdx >= 0 || scrollFrozen) return -1;
       var rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return -1;
       var ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
@@ -1238,7 +1504,7 @@
       var oz = sy * x1 + cy * z1;
 
       for (var i = 0; i < count; i++) {
-        if (!texLoaded[i]) continue;
+        if (!texLoaded[i] || i === detachedTileIdx) continue;
         var bTile = tileBases[i];
         var N = bTile.N;
         var dotN = ox * N[0] + oy * N[1] + oz * N[2];
@@ -1254,6 +1520,139 @@
       }
       return -1;
     }
+
+    function projectUnitPoint(px, py, pz, radius, rect) {
+      var wx = (modelMat[0] * px + modelMat[3] * py + modelMat[6] * pz) * radius;
+      var wy = (modelMat[1] * px + modelMat[4] * py + modelMat[7] * pz) * radius;
+      var wz = (modelMat[2] * px + modelMat[5] * py + modelMat[8] * pz) * radius;
+      var aspect = rect.width / Math.max(rect.height, 1);
+      var f = 1.0 / Math.tan(FOV_Y * 0.5);
+      var clipW = CAM_Z - wz;
+      if (clipW <= 0.05) clipW = 0.05;
+      var ndcX = ((f / aspect) * wx) / clipW;
+      var ndcY = (f * wy) / clipW;
+      return {
+        x: rect.left + (ndcX * 0.5 + 0.5) * rect.width,
+        y: rect.top + (1.0 - (ndcY * 0.5 + 0.5)) * rect.height
+      };
+    }
+
+    function findTileByCardIdx(cardIdx) {
+      for (var i = 0; i < count; i++) {
+        if (tileCardIdx[i] === cardIdx) return i;
+      }
+      return (cardIdx >= 0 && cardIdx < count) ? cardIdx : -1;
+    }
+
+    function getTileMetrics(cardIdx) {
+      var tIdx = findTileByCardIdx(cardIdx);
+      if (tIdx < 0) return null;
+      syncSize();
+      updateModelMatrix(rotX, rotY);
+      var rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+
+      var bTile = tileBases[tIdx];
+      var N = bTile.N;
+      var U = bTile.U;
+      var V = bTile.V;
+      var hov = hoverValues[tIdx] || 0;
+      var radius = R_TILE + (R_HOVER - R_TILE) * hov;
+
+      var nvx = modelMat[0] * N[0] + modelMat[3] * N[1] + modelMat[6] * N[2];
+      var nvy = modelMat[1] * N[0] + modelMat[4] * N[1] + modelMat[7] * N[2];
+      var nvz = modelMat[2] * N[0] + modelMat[5] * N[1] + modelMat[8] * N[2];
+
+      var centerPt = projectUnitPoint(N[0], N[1], N[2], radius, rect);
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      var signs = [-1, 1];
+      for (var si = 0; si < 2; si++) {
+        for (var sj = 0; sj < 2; sj++) {
+          var sx = signs[si] * HALF_SPAN;
+          var sy = signs[sj] * HALF_SPAN;
+          var cx = N[0] + sx * U[0] + sy * V[0];
+          var cy = N[1] + sx * U[1] + sy * V[1];
+          var cz = N[2] + sx * U[2] + sy * V[2];
+          var clen = Math.hypot(cx, cy, cz) || 1;
+          var pt = projectUnitPoint(cx / clen, cy / clen, cz / clen, radius, rect);
+          if (pt.x < minX) minX = pt.x;
+          if (pt.x > maxX) maxX = pt.x;
+          if (pt.y < minY) minY = pt.y;
+          if (pt.y > maxY) maxY = pt.y;
+        }
+      }
+
+      var w = Math.max(44, maxX - minX);
+      var h = Math.max(44, maxY - minY);
+      var rotYDeg = Math.asin(Math.max(-0.85, Math.min(0.85, nvx))) * (180 / Math.PI);
+      var rotXDeg = -Math.asin(Math.max(-0.85, Math.min(0.85, nvy))) * (180 / Math.PI);
+
+      return {
+        left: centerPt.x - w * 0.5,
+        top: centerPt.y - h * 0.5,
+        width: w,
+        height: h,
+        centerX: centerPt.x,
+        centerY: centerPt.y,
+        rotXDeg: rotXDeg,
+        rotYDeg: rotYDeg,
+        borderRadius: 16,
+        front: nvz > -0.1,
+        nvz: nvz,
+        source: 'sphere'
+      };
+    }
+
+    galleryBridge.sphere = {
+      isReady: function () { return loadedCount > 0; },
+      getTileMetrics: getTileMetrics,
+      setDetachedTile: function (cardIdx) {
+        var next = cardIdx >= 0 ? findTileByCardIdx(cardIdx) : -1;
+        if (next === detachedTileIdx) return;
+        detachedTileIdx = next;
+        if (detachedTileIdx >= 0) {
+          setHovered(-1);
+          velY = 0;
+          velX = 0;
+        } else {
+          targetFocusRotY = null;
+          targetFocusRotX = null;
+        }
+        needsRedraw = true;
+        drawFrame();
+      },
+      setAllDetached: function (flag) {
+        var b = Boolean(flag);
+        if (b === allTilesDetached) return;
+        allTilesDetached = b;
+        if (b) setHovered(-1);
+        needsRedraw = true;
+        drawFrame();
+      },
+      setScrollFrozen: function (flag) {
+        var b = Boolean(flag);
+        if (b === scrollFrozen) return;
+        scrollFrozen = b;
+        if (b) {
+          isDragging = false;
+          velY = 0;
+          velX = 0;
+          setHovered(-1);
+        }
+      },
+      focusTile: function (cardIdx) {
+        var tIdx = findTileByCardIdx(cardIdx);
+        if (tIdx < 0) return;
+        var N = tileBases[tIdx].N;
+        var rXZ = Math.hypot(N[0], N[2]);
+        var desiredY = Math.atan2(-N[0], N[2]);
+        var twoPi = Math.PI * 2;
+        var dY = ((desiredY - rotY + Math.PI) % twoPi + twoPi) % twoPi - Math.PI;
+        targetFocusRotY = rotY + dY;
+        targetFocusRotX = Math.max(-1.08, Math.min(1.08, Math.atan2(N[1], rXZ)));
+        needsRedraw = true;
+      }
+    };
 
     function setHovered(idx) {
       if (idx === hoveredIdx) return;
@@ -1284,6 +1683,7 @@
     var lastHoverY = 0;
 
     stage.addEventListener('pointerdown', function (e) {
+      if (scrollFrozen || detachedTileIdx >= 0 || allTilesDetached) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       isDragging = true;
       hasMoved = false;
@@ -1397,7 +1797,7 @@
       gl.uniform1i(tileLoc.uTex, 0);
 
       for (var i = 0; i < count; i++) {
-        if (!texLoaded[i]) continue;
+        if (!texLoaded[i] || allTilesDetached || i === detachedTileIdx) continue;
         var hov = hoverValues[i];
         var radius = R_TILE + (R_HOVER - R_TILE) * hov;
         gl.uniform1f(tileLoc.uTileRadius, radius);
@@ -1428,7 +1828,22 @@
         }
       }
 
-      if (!isDragging && isInView) {
+      if (targetFocusRotY !== null && targetFocusRotX !== null && detachedTileIdx >= 0) {
+        var fStep = Math.min(1, 0.22 * dt);
+        var dyF = targetFocusRotY - rotY;
+        var dxF = targetFocusRotX - rotX;
+        if (Math.abs(dyF) > 0.004 || Math.abs(dxF) > 0.004) {
+          rotY += dyF * fStep;
+          rotX += dxF * fStep;
+          needsRedraw = true;
+        } else {
+          rotY = targetFocusRotY;
+          rotX = targetFocusRotX;
+          targetFocusRotY = null;
+          targetFocusRotX = null;
+          needsRedraw = true;
+        }
+      } else if (!isDragging && isInView && !scrollFrozen && detachedTileIdx < 0 && !allTilesDetached) {
         if (hoveredIdx >= 0 && Math.hypot(velY, velX) < 0.006) {
           velY = 0;
           velX = 0;
@@ -1665,6 +2080,416 @@
   }
 
   initSphereGallery();
+
+  /* ═══════════════════ 8c. GALERIE ENTONNOIR PINTEREST AU DÉFILEMENT ═══════════════════ */
+  function initGalerieFunnel() {
+    var runway = document.getElementById('galerie');
+    var stickyEl = document.getElementById('galerieSticky');
+    var backdrop = document.getElementById('galerieBackdrop');
+    var veil = document.getElementById('galerieVeil');
+    var funnelStage = document.getElementById('galerieFunnelStage');
+    var scroller = document.getElementById('funnelScroller');
+    var cluster = document.getElementById('sphereCluster');
+    var stage = document.getElementById('sphereStage');
+    if (!runway || !stickyEl || !backdrop || !veil || !funnelStage || !scroller || !cluster) return;
+
+    if (prefersReduced) {
+      galleryBridge.funnel = {
+        isActive: function () { return false; },
+        getPinOriginRect: function () { return null; },
+        setInspectedCard: function () {}
+      };
+      return;
+    }
+
+    var cards = Array.from(cluster.querySelectorAll('.sphere-card'));
+    if (!cards.length) return;
+
+    var PIN_RATIOS = [
+      'tall', 'editorial', 'classic', 'compact', 'tall', 'classic', 'editorial', 'tall', 'compact',
+      'editorial', 'tall', 'compact', 'classic', 'tall', 'editorial',
+      'classic', 'tall', 'editorial', 'compact'
+    ];
+    var STAGGER_BASE = [
+      0, -6, 4, -8, 2, -5, 5, -7, 1,
+      -4, 6, -5, 3, -6, 2,
+      -3, 5, -4, 2
+    ];
+    var ROW_SIZES = [9, 6, 4];
+
+    scroller.innerHTML = '';
+    var pinItems = [];
+    var pinsByCardIdx = {};
+    var cursorIdx = 0;
+
+    for (var r = 0; r < ROW_SIZES.length; r++) {
+      var rowEl = document.createElement('div');
+      rowEl.className = 'funnel-row';
+      rowEl.setAttribute('data-row', String(r));
+      var targetCount = ROW_SIZES[r];
+      for (var k = 0; k < targetCount && cursorIdx < cards.length; k++, cursorIdx++) {
+        (function (srcCard, slotIdx) {
+          var idxParsed = parseInt(srcCard.dataset.idx, 10);
+          var cardIdx = isNaN(idxParsed) ? slotIdx : idxParsed;
+          var srcImg = srcCard.querySelector('img');
+          var srcCap = srcCard.querySelector('.sphere-card-caption');
+          var titleText = srcCap ? srcCap.textContent.trim() : '';
+
+          var pin = document.createElement('button');
+          pin.type = 'button';
+          pin.className = 'funnel-pin';
+          pin.setAttribute('data-idx', String(cardIdx));
+          pin.setAttribute('data-ratio', PIN_RATIOS[slotIdx % PIN_RATIOS.length]);
+          pin.setAttribute('aria-label', titleText || ('Œuvre ' + (cardIdx + 1)));
+
+          var media = document.createElement('div');
+          media.className = 'funnel-pin-media';
+          var img = document.createElement('img');
+          img.src = srcImg ? srcImg.getAttribute('src') : '';
+          img.alt = srcImg ? (srcImg.getAttribute('alt') || titleText) : titleText;
+          img.decoding = 'sync';
+          img.loading = 'eager';
+          media.appendChild(img);
+
+          var titleEl = document.createElement('span');
+          titleEl.className = 'funnel-pin-title';
+          titleEl.textContent = titleText;
+
+          pin.appendChild(media);
+          pin.appendChild(titleEl);
+          rowEl.appendChild(pin);
+
+          pin.addEventListener('click', function () {
+            if (typeof openLB === 'function') openLB(cardIdx);
+          });
+
+          var itemObj = {
+            cardIdx: cardIdx,
+            slotIdx: slotIdx,
+            pin: pin,
+            mediaEl: media,
+            titleEl: titleEl,
+            baseStaggerY: STAGGER_BASE[slotIdx % STAGGER_BASE.length],
+            staggerY: STAGGER_BASE[slotIdx % STAGGER_BASE.length],
+            restRect: null
+          };
+          pinItems.push(itemObj);
+          pinsByCardIdx[cardIdx] = itemObj;
+        })(cards[cursorIdx], cursorIdx);
+      }
+      scroller.appendChild(rowEl);
+    }
+
+    var viewW = window.innerWidth || 1440;
+    var viewH = window.innerHeight || 900;
+    var scrollerLeft = 0;
+    var scrollerH = 600;
+    var yStart = 80;
+    var yEnd = -720;
+    var maxTravel = 1500;
+    var staggerFactor = 1;
+
+    var curP = 0;
+    var targetP = 0;
+    var rafId = 0;
+    var hasPeelSnapshot = false;
+    var peelOrigins = [];
+    var isFunnelActive = false;
+    var inspectedCardIdx = -1;
+
+    function computeFallbackOrigin(slotIdx) {
+      var stRect = stage ? stage.getBoundingClientRect() : { left: viewW * 0.5 - 240, top: viewH * 0.5 - 240, width: 480, height: 480 };
+      var cxS = stRect.left + stRect.width * 0.5;
+      var cyS = stRect.top + stRect.height * 0.5;
+      var rad = stRect.width * 0.34;
+      var ang = (slotIdx / Math.max(pinItems.length, 1)) * Math.PI * 2;
+      var ox = cxS + Math.cos(ang) * rad * 0.8;
+      var oy = cyS + Math.sin(ang) * rad * 0.8;
+      var sSize = Math.max(48, stRect.width * 0.22);
+      return {
+        left: ox - sSize * 0.5,
+        top: oy - sSize * 0.5,
+        width: sSize,
+        height: sSize,
+        centerX: ox,
+        centerY: oy,
+        rotXDeg: 0,
+        rotYDeg: 0,
+        borderRadius: 16,
+        front: true
+      };
+    }
+
+    function snapshotSphereOrigins() {
+      peelOrigins = new Array(pinItems.length);
+      for (var i = 0; i < pinItems.length; i++) {
+        var it = pinItems[i];
+        var m = galleryBridge.sphere ? galleryBridge.sphere.getTileMetrics(it.cardIdx) : null;
+        peelOrigins[i] = m || computeFallbackOrigin(i);
+      }
+      hasPeelSnapshot = true;
+    }
+
+    function measure() {
+      viewW = window.innerWidth || 1440;
+      viewH = window.innerHeight || 900;
+      staggerFactor = viewW < 760 ? 0.32 : (viewW < 1025 ? 0.68 : 1);
+
+      var prevTransform = scroller.style.transform;
+      scroller.style.transform = 'none';
+      for (var i = 0; i < pinItems.length; i++) {
+        pinItems[i].pin.style.transform = '';
+      }
+
+      var sRect = scroller.getBoundingClientRect();
+      scrollerLeft = sRect.left;
+      scrollerH = Math.max(240, scroller.offsetHeight);
+
+      for (var j = 0; j < pinItems.length; j++) {
+        var it = pinItems[j];
+        var mRect = it.mediaEl.getBoundingClientRect();
+        it.staggerY = it.baseStaggerY * staggerFactor;
+        it.restRect = {
+          relX: mRect.left - sRect.left,
+          relY: mRect.top - sRect.top,
+          w: mRect.width,
+          h: mRect.height
+        };
+      }
+
+      yStart = Math.max(8, Math.round((viewH - scrollerH) * 0.44));
+      yEnd = -(scrollerH + 130);
+
+      var travel = Math.max(1100, Math.round(viewH * 1.45 + scrollerH * 0.52));
+      runway.style.height = (viewH + travel) + 'px';
+      maxTravel = Math.max(1, runway.offsetHeight - viewH);
+      scroller.style.transform = prevTransform;
+
+      if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.refresh();
+      }
+    }
+
+    function applyProgress(p) {
+      if (p <= 0.14) {
+        isFunnelActive = false;
+        hasPeelSnapshot = false;
+        if (galleryBridge.sphere) {
+          galleryBridge.sphere.setAllDetached(false);
+          galleryBridge.sphere.setScrollFrozen(false);
+        }
+        backdrop.style.setProperty('--galerie-blur', '0px');
+        backdrop.style.setProperty('--galerie-scale', '1');
+        veil.style.setProperty('--galerie-veil', '0');
+        veil.style.setProperty('--galerie-veil-dark', '0');
+        funnelStage.classList.remove('is-active', 'is-interactive');
+        funnelStage.setAttribute('aria-hidden', 'true');
+        scroller.style.transform = 'translate3d(0px, ' + yStart + 'px, 0px)';
+        return;
+      }
+
+      if (!hasPeelSnapshot) {
+        snapshotSphereOrigins();
+      }
+
+      isFunnelActive = true;
+      if (galleryBridge.sphere) {
+        galleryBridge.sphere.setAllDetached(true);
+        galleryBridge.sphere.setScrollFrozen(true);
+      }
+
+      // Phase B: Peel from sphere (0.14 -> 0.42)
+      var tPeel = Math.min(1, Math.max(0, (p - 0.14) / 0.28));
+      var ePeel = 1 - Math.pow(1 - tPeel, 3);
+
+      // Phase C: Scroll 3-row funnel cleanly up over empty frozen blurred sphere (0.44 -> 0.90)
+      var tScroll = Math.min(1, Math.max(0, (p - 0.44) / 0.46));
+      var easeInOut = tScroll < 0.5 ? 2 * tScroll * tScroll : 1 - Math.pow(-2 * tScroll + 2, 2) / 2;
+      var eScroll = tScroll * 0.35 + easeInOut * 0.65;
+      var curY = yStart + (yEnd - yStart) * eScroll;
+
+      // Subtle foreground approach scale during active funnel hover before exit
+      var approachZoom = 1 + 0.025 * Math.sin(Math.min(1, Math.max(0, (p - 0.25) / 0.55)) * Math.PI);
+      scroller.style.transform = 'translate3d(0px, ' + curY.toFixed(1) + 'px, 0px)';
+
+      // Backdrop blur & scale: blurs sharply behind floating funnel, then eases gently at 0.86..1.00 to showcase empty sphere
+      var blurPx = 9.0 * ePeel;
+      var scaleBack = 1 - 0.06 * ePeel;
+      var veilLight = 0.34 * ePeel;
+      var veilDark = 0.48 * ePeel;
+
+      if (p > 0.86) {
+        var tClear = Math.min(1, (p - 0.86) / 0.14);
+        var eClear = tClear * tClear * (3 - 2 * tClear);
+        blurPx = blurPx * (1 - 0.68 * eClear);
+        scaleBack = scaleBack + 0.04 * eClear;
+        veilLight = veilLight * (1 - 0.72 * eClear);
+        veilDark = veilDark * (1 - 0.72 * eClear);
+      }
+
+      backdrop.style.setProperty('--galerie-blur', blurPx.toFixed(2) + 'px');
+      backdrop.style.setProperty('--galerie-scale', scaleBack.toFixed(4));
+      veil.style.setProperty('--galerie-veil', veilLight.toFixed(3));
+      veil.style.setProperty('--galerie-veil-dark', veilDark.toFixed(3));
+
+      // Per-card simultaneous peel from sphere tile position -> 3-row funnel slot
+      for (var i = 0; i < pinItems.length; i++) {
+        var item = pinItems[i];
+        if (item.cardIdx === inspectedCardIdx) {
+          item.pin.classList.add('is-inspected');
+          continue;
+        }
+        item.pin.classList.remove('is-inspected');
+
+        if (tPeel < 0.999 && item.restRect) {
+          var o = peelOrigins[i] || computeFallbackOrigin(i);
+          var rr = item.restRect;
+          var destX = scrollerLeft + rr.relX + rr.w * 0.5;
+          var destY = curY + rr.relY + rr.h * 0.5;
+          var origScale = Math.max(0.28, o.width / Math.max(rr.w, 1));
+          var dx = (o.centerX - destX) * (1 - ePeel);
+          var dy = (o.centerY - destY) * (1 - ePeel) - Math.sin(ePeel * Math.PI) * 26;
+          var sc = origScale + (approachZoom - origScale) * ePeel + Math.sin(ePeel * Math.PI) * 0.14;
+          var rx = (o.rotXDeg || 0) * (1 - ePeel);
+          var ry = (o.rotYDeg || 0) * (1 - ePeel);
+          var stY = item.staggerY * ePeel;
+
+          item.pin.style.transform = 'perspective(950px) translate3d(' + dx.toFixed(1) + 'px, ' + (dy + stY).toFixed(1) + 'px, 0px) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+          item.pin.style.opacity = o.front ? '1' : Math.min(1, ePeel * 2.4).toFixed(3);
+          item.titleEl.style.opacity = Math.max(0, Math.min(1, (ePeel - 0.35) / 0.65)).toFixed(3);
+        } else {
+          var restTransform = '';
+          if (item.staggerY || approachZoom !== 1) {
+            restTransform = 'translate3d(0px, ' + item.staggerY.toFixed(1) + 'px, 0px) scale(' + approachZoom.toFixed(3) + ')';
+          }
+          item.pin.style.transform = restTransform;
+          item.pin.style.opacity = '1';
+          item.titleEl.style.opacity = '1';
+        }
+      }
+
+      funnelStage.classList.add('is-active');
+      var canClick = tPeel > 0.65 && p < 0.92;
+      funnelStage.classList.toggle('is-interactive', canClick);
+      funnelStage.setAttribute('aria-hidden', canClick ? 'false' : 'true');
+    }
+
+    function warmDecodeFunnelImages() {
+      for (var w = 0; w < pinItems.length; w++) {
+        var im = pinItems[w].mediaEl.querySelector('img');
+        if (im && typeof im.decode === 'function') {
+          im.decode().catch(function () {});
+        }
+      }
+    }
+
+    if (typeof IntersectionObserver === 'function') {
+      var preObs = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          warmDecodeFunnelImages();
+          preObs.disconnect();
+        }
+      }, { rootMargin: '1200px 0px' });
+      preObs.observe(runway);
+    }
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(warmDecodeFunnelImages, { timeout: 1500 });
+    } else {
+      setTimeout(warmDecodeFunnelImages, 450);
+    }
+
+    function computeProgress() {
+      var rect = runway.getBoundingClientRect();
+      var scrolled = -rect.top;
+      if (scrolled <= 0) return 0;
+      if (scrolled >= maxTravel) return 1;
+      return scrolled / maxTravel;
+    }
+
+    var lastScrollT = 0;
+    function tickScroll(now) {
+      rafId = 0;
+      var dt = lastScrollT ? Math.min(60, Math.max(4, now - lastScrollT)) / 16.667 : 1;
+      lastScrollT = now;
+      var diff = targetP - curP;
+      if (Math.abs(diff) < 0.0012 || Math.abs(diff) > 0.35) {
+        curP = targetP;
+        lastScrollT = 0;
+      } else {
+        var step = 1 - Math.pow(0.68, dt);
+        curP += diff * step;
+        rafId = requestAnimationFrame(tickScroll);
+      }
+      applyProgress(curP);
+    }
+
+    function syncPosition(immediate) {
+      targetP = computeProgress();
+      if (immediate) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        lastScrollT = 0;
+        curP = targetP;
+        applyProgress(curP);
+      } else if (!rafId) {
+        lastScrollT = 0;
+        rafId = requestAnimationFrame(tickScroll);
+      }
+    }
+
+    galleryBridge.funnel = {
+      isActive: function () { return isFunnelActive; },
+      getPinOriginRect: function (cardIdx) {
+        var it = pinsByCardIdx[cardIdx];
+        if (!it || !it.mediaEl) return null;
+        var r = it.mediaEl.getBoundingClientRect();
+        if (!r.width || !r.height) return null;
+        var rad = parseFloat(getComputedStyle(it.mediaEl).borderRadius) || 12;
+        return {
+          left: r.left,
+          top: r.top,
+          width: r.width,
+          height: r.height,
+          centerX: r.left + r.width * 0.5,
+          centerY: r.top + r.height * 0.5,
+          rotXDeg: 0,
+          rotYDeg: 0,
+          borderRadius: rad,
+          front: true,
+          source: 'funnel'
+        };
+      },
+      setInspectedCard: function (cardIdx) {
+        inspectedCardIdx = cardIdx;
+        if (isFunnelActive) {
+          applyProgress(curP);
+        }
+      }
+    };
+
+    measure();
+    syncPosition(true);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        measure();
+        syncPosition(true);
+      });
+    }
+
+    window.addEventListener('scroll', function () {
+      syncPosition(false);
+    }, { passive: true });
+
+    window.addEventListener('resize', function () {
+      measure();
+      syncPosition(true);
+    });
+  }
+
+  initGalerieFunnel();
 
   /* ═══════════════════ 9. SCÈNE 3D EN PREMIER PLAN : AVION EN PAPIER DEVANT LES IMAGES ═══════════════════ */
   function b64ToArrayBuffer(b64) {

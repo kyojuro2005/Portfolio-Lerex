@@ -529,147 +529,158 @@
       </section>
 
       <!-- ═══════════════════ 4. GALERIE SPHÉRIQUE 3D DES RÉALISATIONS ═══════════════════ -->
-      <section class="galerie section" id="galerie">
-        <div class="container">
-          <div class="section-head" data-anim="fade-up">
-            <p class="label">Réalisations</p>
-            <h2>Chaque œuvre est une conversation.</h2>
-            <p class="section-sub">Explorez les œuvres dans un univers sphérique interactif. Faites tourner le cercle ou cliquez sur une création pour l'admirer en détail.</p>
-          </div>
+      <section class="galerie galerie-runway" id="galerie">
+        <div class="galerie-sticky" id="galerieSticky">
+          <div class="galerie-backdrop" id="galerieBackdrop">
+            <div class="container">
+              <div class="section-head" data-anim="fade-up">
+                <p class="label">Réalisations</p>
+                <h2>Chaque œuvre est une conversation.</h2>
+                <p class="section-sub">Explorez les œuvres dans un univers sphérique interactif. Faites tourner le cercle ou cliquez sur une création pour l'admirer en détail.</p>
+              </div>
 
-          <!-- Rotating 3D Textured Sphere Stage -->
-          <div class="sphere-gallery-wrap" data-anim="fade-up">
-            <div class="sphere-stage" id="sphereStage" aria-label="Sphère 3D interactive de réalisations">
-              <canvas id="sphereWebGL" class="sphere-webgl-canvas"></canvas>
-              <div class="sphere-ring" aria-hidden="true"></div>
-              <div class="sphere-cluster" id="sphereCluster">
-                <article class="sphere-card" data-idx="0" tabindex="0" role="button" aria-label="Portrait encadré">
-                  <div class="sphere-card-inner">
-                    <img src="photo/6.webp" alt="Portrait au crayon encadré avec rehauts dorés" loading="lazy" />
-                    <span class="sphere-card-caption">Portrait encadré</span>
+              <!-- Rotating 3D Textured Sphere Stage -->
+              <div class="sphere-gallery-wrap" data-anim="fade-up">
+                <div class="sphere-stage" id="sphereStage" aria-label="Sphère 3D interactive de réalisations">
+                  <canvas id="sphereWebGL" class="sphere-webgl-canvas"></canvas>
+                  <div class="sphere-ring" aria-hidden="true"></div>
+                  <div class="sphere-cluster" id="sphereCluster">
+                    <article class="sphere-card" data-idx="0" tabindex="0" role="button" aria-label="Portrait encadré">
+                      <div class="sphere-card-inner">
+                        <img src="photo/6.webp" alt="Portrait au crayon encadré avec rehauts dorés" loading="lazy" />
+                        <span class="sphere-card-caption">Portrait encadré</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="1" tabindex="0" role="button" aria-label="Face painting">
+                      <div class="sphere-card-inner">
+                        <img src="photo/1.webp" alt="Face painting artistique, crâne expressif" loading="lazy" />
+                        <span class="sphere-card-caption">Face painting</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="2" tabindex="0" role="button" aria-label="Hoodie customisé">
+                      <div class="sphere-card-inner">
+                        <img src="photo/2.webp" alt="Hoodie customisé peint à la main" loading="lazy" />
+                        <span class="sphere-card-caption">Hoodie customisé</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="3" tabindex="0" role="button" aria-label="Manette customisée">
+                      <div class="sphere-card-inner">
+                        <img src="photo/3.webp" alt="Manette customisée peinte en bleu avec éclairs" loading="lazy" />
+                        <span class="sphere-card-caption">Manette customisée</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="4" tabindex="0" role="button" aria-label="Veste peinte">
+                      <div class="sphere-card-inner">
+                        <img src="photo/4.webp" alt="Veste en jean personnalisée avec portrait peint" loading="lazy" />
+                        <span class="sphere-card-caption">Veste peinte</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="5" tabindex="0" role="button" aria-label="Body painting">
+                      <div class="sphere-card-inner">
+                        <img src="photo/5.webp" alt="Body painting dorsal élaboré avec panthères" loading="lazy" />
+                        <span class="sphere-card-caption">Body painting</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="6" tabindex="0" role="button" aria-label="Body art">
+                      <div class="sphere-card-inner">
+                        <img src="photo/7.webp" alt="Body painting dorsal en rouge et bleu" loading="lazy" />
+                        <span class="sphere-card-caption">Body art</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="7" tabindex="0" role="button" aria-label="PS5 customisée">
+                      <div class="sphere-card-inner">
+                        <img src="photo/8.webp" alt="Manette PS5 customisée en rouge et noir avec flacons" loading="lazy" />
+                        <span class="sphere-card-caption">PS5 customisée</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="8" tabindex="0" role="button" aria-label="Sneakers Jujutsu Kaisen">
+                      <div class="sphere-card-inner">
+                        <img src="photo/9.jpg" alt="Sneakers Nike Air Force 1 peintes sur mesure aux motifs Gojo Satoru" loading="lazy" />
+                        <span class="sphere-card-caption">Sneakers Gojo Satoru</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="9" tabindex="0" role="button" aria-label="Veste Shikamaru">
+                      <div class="sphere-card-inner">
+                        <img src="photo/10.jpg" alt="Veste textile kaki peinte à la main représentant Shikamaru Nara" loading="lazy" />
+                        <span class="sphere-card-caption">Veste Shikamaru</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="10" tabindex="0" role="button" aria-label="Jean Eren Jaeger">
+                      <div class="sphere-card-inner">
+                        <img src="photo/11.jpg" alt="Jean denim customisé peint à la main avec portrait expressif de Eren Jaeger" loading="lazy" />
+                        <span class="sphere-card-caption">Jean Eren Jaeger</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="11" tabindex="0" role="button" aria-label="Clé de sol sur toile">
+                      <div class="sphere-card-inner">
+                        <img src="photo/12.jpg" alt="Peinture sur toile noire figurant une clé de sol lumineuse" loading="lazy" />
+                        <span class="sphere-card-caption">Clé de sol sur toile</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="12" tabindex="0" role="button" aria-label="Sneakers Naruto & Jiraiya">
+                      <div class="sphere-card-inner">
+                        <img src="photo/13.jpg" alt="Paire de sneakers personnalisée peinte aux couleurs de Naruto et Jiraiya" loading="lazy" />
+                        <span class="sphere-card-caption">Sneakers Naruto &amp; Jiraiya</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="13" tabindex="0" role="button" aria-label="Veste Madara & Susanoo">
+                      <div class="sphere-card-inner">
+                        <img src="photo/14.jpg" alt="Veste en jean noire customisée avec fresque dorsale de Madara et son Susanoo" loading="lazy" />
+                        <span class="sphere-card-caption">Veste Madara &amp; Susanoo</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="14" tabindex="0" role="button" aria-label="Toile Vegito vs Buu">
+                      <div class="sphere-card-inner">
+                        <img src="photo/15.jpg" alt="Peinture acrylique sur toile sur chevalet illustrant le duel Vegito contre Majin Buu" loading="lazy" />
+                        <span class="sphere-card-caption">Toile Vegito vs Buu</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="15" tabindex="0" role="button" aria-label="Fresque surréaliste">
+                      <div class="sphere-card-inner">
+                        <img src="photo/16.jpg" alt="Fresque murale surréaliste avec horloge fondue et anges portant un sablier" loading="lazy" />
+                        <span class="sphere-card-caption">Fresque surréaliste</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="16" tabindex="0" role="button" aria-label="Veste streetwear">
+                      <div class="sphere-card-inner">
+                        <img src="photo/17.jpg" alt="Veste beige customisée avec motifs street art graphiques et personnages cousus" loading="lazy" />
+                        <span class="sphere-card-caption">Veste streetwear</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="17" tabindex="0" role="button" aria-label="Coque Edward Elric">
+                      <div class="sphere-card-inner">
+                        <img src="photo/18.jpg" alt="Coque de smartphone peinte à la main avec Edward Elric et dorures" loading="lazy" />
+                        <span class="sphere-card-caption">Coque Edward Elric</span>
+                      </div>
+                    </article>
+                    <article class="sphere-card" data-idx="18" tabindex="0" role="button" aria-label="Veste pop art">
+                      <div class="sphere-card-inner">
+                        <img src="photo/19.jpg" alt="Veste en jean peinte avec portrait pop art d'une femme afro blonde" loading="lazy" />
+                        <span class="sphere-card-caption">Veste pop art</span>
+                      </div>
+                    </article>
                   </div>
-                </article>
-                <article class="sphere-card" data-idx="1" tabindex="0" role="button" aria-label="Face painting">
-                  <div class="sphere-card-inner">
-                    <img src="photo/1.webp" alt="Face painting artistique, crâne expressif" loading="lazy" />
-                    <span class="sphere-card-caption">Face painting</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="2" tabindex="0" role="button" aria-label="Hoodie customisé">
-                  <div class="sphere-card-inner">
-                    <img src="photo/2.webp" alt="Hoodie customisé peint à la main" loading="lazy" />
-                    <span class="sphere-card-caption">Hoodie customisé</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="3" tabindex="0" role="button" aria-label="Manette customisée">
-                  <div class="sphere-card-inner">
-                    <img src="photo/3.webp" alt="Manette customisée peinte en bleu avec éclairs" loading="lazy" />
-                    <span class="sphere-card-caption">Manette customisée</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="4" tabindex="0" role="button" aria-label="Veste peinte">
-                  <div class="sphere-card-inner">
-                    <img src="photo/4.webp" alt="Veste en jean personnalisée avec portrait peint" loading="lazy" />
-                    <span class="sphere-card-caption">Veste peinte</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="5" tabindex="0" role="button" aria-label="Body painting">
-                  <div class="sphere-card-inner">
-                    <img src="photo/5.webp" alt="Body painting dorsal élaboré avec panthères" loading="lazy" />
-                    <span class="sphere-card-caption">Body painting</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="6" tabindex="0" role="button" aria-label="Body art">
-                  <div class="sphere-card-inner">
-                    <img src="photo/7.webp" alt="Body painting dorsal en rouge et bleu" loading="lazy" />
-                    <span class="sphere-card-caption">Body art</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="7" tabindex="0" role="button" aria-label="PS5 customisée">
-                  <div class="sphere-card-inner">
-                    <img src="photo/8.webp" alt="Manette PS5 customisée en rouge et noir avec flacons" loading="lazy" />
-                    <span class="sphere-card-caption">PS5 customisée</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="8" tabindex="0" role="button" aria-label="Sneakers Jujutsu Kaisen">
-                  <div class="sphere-card-inner">
-                    <img src="photo/9.jpg" alt="Sneakers Nike Air Force 1 peintes sur mesure aux motifs Gojo Satoru" loading="lazy" />
-                    <span class="sphere-card-caption">Sneakers Gojo Satoru</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="9" tabindex="0" role="button" aria-label="Veste Shikamaru">
-                  <div class="sphere-card-inner">
-                    <img src="photo/10.jpg" alt="Veste textile kaki peinte à la main représentant Shikamaru Nara" loading="lazy" />
-                    <span class="sphere-card-caption">Veste Shikamaru</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="10" tabindex="0" role="button" aria-label="Jean Eren Jaeger">
-                  <div class="sphere-card-inner">
-                    <img src="photo/11.jpg" alt="Jean denim customisé peint à la main avec portrait expressif de Eren Jaeger" loading="lazy" />
-                    <span class="sphere-card-caption">Jean Eren Jaeger</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="11" tabindex="0" role="button" aria-label="Clé de sol sur toile">
-                  <div class="sphere-card-inner">
-                    <img src="photo/12.jpg" alt="Peinture sur toile noire figurant une clé de sol lumineuse" loading="lazy" />
-                    <span class="sphere-card-caption">Clé de sol sur toile</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="12" tabindex="0" role="button" aria-label="Sneakers Naruto & Jiraiya">
-                  <div class="sphere-card-inner">
-                    <img src="photo/13.jpg" alt="Paire de sneakers personnalisée peinte aux couleurs de Naruto et Jiraiya" loading="lazy" />
-                    <span class="sphere-card-caption">Sneakers Naruto &amp; Jiraiya</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="13" tabindex="0" role="button" aria-label="Veste Madara & Susanoo">
-                  <div class="sphere-card-inner">
-                    <img src="photo/14.jpg" alt="Veste en jean noire customisée avec fresque dorsale de Madara et son Susanoo" loading="lazy" />
-                    <span class="sphere-card-caption">Veste Madara &amp; Susanoo</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="14" tabindex="0" role="button" aria-label="Toile Vegito vs Buu">
-                  <div class="sphere-card-inner">
-                    <img src="photo/15.jpg" alt="Peinture acrylique sur toile sur chevalet illustrant le duel Vegito contre Majin Buu" loading="lazy" />
-                    <span class="sphere-card-caption">Toile Vegito vs Buu</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="15" tabindex="0" role="button" aria-label="Fresque surréaliste">
-                  <div class="sphere-card-inner">
-                    <img src="photo/16.jpg" alt="Fresque murale surréaliste avec horloge fondue et anges portant un sablier" loading="lazy" />
-                    <span class="sphere-card-caption">Fresque surréaliste</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="16" tabindex="0" role="button" aria-label="Veste streetwear">
-                  <div class="sphere-card-inner">
-                    <img src="photo/17.jpg" alt="Veste beige customisée avec motifs street art graphiques et personnages cousus" loading="lazy" />
-                    <span class="sphere-card-caption">Veste streetwear</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="17" tabindex="0" role="button" aria-label="Coque Edward Elric">
-                  <div class="sphere-card-inner">
-                    <img src="photo/18.jpg" alt="Coque de smartphone peinte à la main avec Edward Elric et dorures" loading="lazy" />
-                    <span class="sphere-card-caption">Coque Edward Elric</span>
-                  </div>
-                </article>
-                <article class="sphere-card" data-idx="18" tabindex="0" role="button" aria-label="Veste pop art">
-                  <div class="sphere-card-inner">
-                    <img src="photo/19.jpg" alt="Veste en jean peinte avec portrait pop art d'une femme afro blonde" loading="lazy" />
-                    <span class="sphere-card-caption">Veste pop art</span>
-                  </div>
-                </article>
-                
+                </div>
+
+                <div class="sphere-active-label" id="sphereActiveLabel" aria-live="polite"></div>
+
+                <!-- Hint below matching screenshot: ⟳ GLISSEZ POUR FAIRE TOURNER -->
+                <div class="sphere-hint" aria-hidden="true">
+                  <span class="sphere-hint-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8m0 0V3m0 5h-5"/></svg>
+                  </span>
+                  <span class="sphere-hint-text">GLISSEZ POUR FAIRE TOURNER · CLIQUEZ SUR UNE ŒUVRE</span>
+                </div>
               </div>
             </div>
+          </div>
 
-            <div class="sphere-active-label" id="sphereActiveLabel" aria-live="polite"></div>
+          <!-- Atmospheric frosted veil over the empty blurred sphere -->
+          <div class="galerie-veil" id="galerieVeil" aria-hidden="true"></div>
 
-            <!-- Hint below matching screenshot: ⟳ GLISSEZ POUR FAIRE TOURNER -->
-            <div class="sphere-hint" aria-hidden="true">
-              <span class="sphere-hint-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8m0 0V3m0 5h-5"/></svg>
-              </span>
-              <span class="sphere-hint-text">GLISSEZ POUR FAIRE TOURNER · CLIQUEZ SUR UNE ŒUVRE</span>
-            </div>
+          <!-- 3-Row Pinterest Funnel Stage (Populated dynamically from the 19 artworks) -->
+          <div class="galerie-funnel-stage" id="galerieFunnelStage" aria-hidden="true">
+            <div class="funnel-scroller" id="funnelScroller"></div>
           </div>
         </div>
       </section>
@@ -771,26 +782,23 @@
 
       <!-- ═══════════════════ CONTACT ═══════════════════ -->
       <section class="contact section" id="contact">
-        <div class="container contact-grid">
+        <div class="container contact-wrap">
           <div class="contact-main" data-anim="fade-up">
             <p class="label">Contact</p>
             <h2>Envie de collaborer ?</h2>
             <p class="contact-desc">Pour une commission, une fresque, un portrait ou un atelier : LeRex Elike accompagne les projets visuels ambitieux, les commandes personnalisées et les collaborations artistiques.</p>
             <a class="btn btn--fill btn--lg" href="https://wa.me/22897623543?text=Bonjour%20LeRex%20Elike%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noreferrer" aria-label="Passer une commande sur WhatsApp">Passer une commande</a>
-          </div>
-          <div class="contact-links" data-anim="fade-up">
-            <a class="c-card" href="https://www.instagram.com/lerex_elike_art?dlrf=azVld3MwcnhzMDh2" target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1"/></svg>
-              <strong>Instagram</strong><span>@lerex_elike_art</span>
-            </a>
-            <a class="c-card" href="https://vm.tiktok.com/ZS9fWefPQ4xvS-8gDSK/" target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5c.7 1.7 2.1 2.8 4.1 3.1v2.6c-1.7 0-3.2-.4-4.5-1.3v5.7c0 2.8-2.3 5.1-5.1 5.1S4 16.9 4 14.1 6.3 9 9.1 9c.3 0 .7 0 1 .1v2.7c-.3-.1-.6-.1-1-.1-1.4 0-2.5 1.1-2.5 2.5S7.7 16.8 9.1 16.8s2.5-1.1 2.5-2.5V4.5h2.9Z"/></svg>
-              <strong>TikTok</strong><span>Voir les vidéos</span>
-            </a>
-            <a class="c-card" href="https://tr.ee/Gx_zty8RAy" target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2v7h3l-5 7v-7h-3l5-7Z"/></svg>
-              <strong>Linktree</strong><span>Tous les liens</span>
-            </a>
+            <div class="contact-inline-socials" aria-label="Réseaux sociaux">
+              <a href="https://www.instagram.com/lerex_elike_art?dlrf=azVld3MwcnhzMDh2" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="https://vm.tiktok.com/ZS9fWefPQ4xvS-8gDSK/" target="_blank" rel="noreferrer" aria-label="TikTok" title="TikTok">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5c.8 1.9 2.3 3.1 4.5 3.4v2.8c-1.8 0-3.4-.5-4.7-1.4v6.2c0 3.1-2.5 5.6-5.6 5.6S3.1 17.6 3.1 14.5s2.5-5.6 5.6-5.6c.4 0 .8.1 1.1.1v2.9c-.3-.1-.7-.2-1.1-.2-1.5 0-2.7 1.2-2.7 2.8s1.2 2.8 2.7 2.8 2.7-1.2 2.7-2.8V3.5h3.1Z" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="https://tr.ee/Gx_zty8RAy" target="_blank" rel="noreferrer" aria-label="Linktree" title="Linktree">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.3 13.7V21h-2.6v-7.3h2.6ZM13.3 2.5v4.3l3.1-3.1 1.8 1.8-3.1 3.1h4.3v2.6h-4.3l3.1 3.1-1.8 1.8-4.4-4.4-4.4 4.4-1.8-1.8 3.1-3.1H4.6V8.6h4.3L5.8 5.5l1.8-1.8 3.1 3.1V2.5h2.6Z" fill="currentColor" stroke="none"/></svg>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -804,7 +812,7 @@
         <div class="footer-socials">
           <a href="https://www.instagram.com/lerex_elike_art?dlrf=azVld3MwcnhzMDh2" target="_blank" rel="noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a>
           <a href="https://vm.tiktok.com/ZS9fWefPQ4xvS-8gDSK/" target="_blank" rel="noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14.5 4.5c.7 1.7 2.1 2.8 4.1 3.1v2.6c-1.7 0-3.2-.4-4.5-1.3v5.7c0 2.8-2.3 5.1-5.1 5.1S4 16.9 4 14.1 6.3 9 9.1 9c.3 0 .7 0 1 .1v2.7c-.3-.1-.6-.1-1-.1-1.4 0-2.5 1.1-2.5 2.5S7.7 16.8 9.1 16.8s2.5-1.1 2.5-2.5V4.5h2.9Z"/></svg></a>
-          <a href="https://tr.ee/Gx_zty8RAy" target="_blank" rel="noreferrer" aria-label="Linktree"><svg viewBox="0 0 24 24"><path d="M13.5 2v7h3l-5 7v-7h-3l5-7Z"/></svg></a>
+          <a href="https://tr.ee/Gx_zty8RAy" target="_blank" rel="noreferrer" aria-label="Linktree"><svg viewBox="0 0 24 24"><path d="M13.3 13.7V21h-2.6v-7.3h2.6ZM13.3 2.5v4.3l3.1-3.1 1.8 1.8-3.1 3.1h4.3v2.6h-4.3l3.1 3.1-1.8 1.8-4.4-4.4-4.4 4.4-1.8-1.8 3.1-3.1H4.6V8.6h4.3L5.8 5.5l1.8-1.8 3.1 3.1V2.5h2.6Z" fill="currentColor" stroke="none"/></svg></a>
         </div>
       </div>
     </footer>

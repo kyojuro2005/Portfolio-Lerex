@@ -1120,10 +1120,177 @@ body.dark .v-item {
   transform: translate(1px, -1px);
 }
 
-/* ═══════════════════ 4. GALERIE SPHÉRIQUE 3D DES RÉALISATIONS ═══════════════════ */
+/* ═══════════════════ 4. GALERIE SPHÉRIQUE 3D & ENTONNOIR PINTEREST ═══════════════════ */
 .galerie {
   position: relative;
   z-index: 3;
+  overflow-x: clip;
+  padding: 0;
+}
+
+.galerie-runway {
+  position: relative;
+}
+
+.galerie-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
+}
+
+.galerie-backdrop {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: clamp(3.8rem, 6.5vh, 4.8rem) 0 clamp(1.6rem, 3vh, 2.4rem);
+  filter: blur(var(--galerie-blur, 0px));
+  transform: scale(var(--galerie-scale, 1));
+  transform-origin: center center;
+  will-change: filter, transform;
+}
+
+.galerie-backdrop .section-head {
+  margin-bottom: clamp(.7rem, 1.5vh, 1.25rem);
+}
+
+.galerie-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: rgba(241, 238, 231, var(--galerie-veil, 0));
+  transition: background-color .35s var(--ease);
+}
+
+body.dark .galerie-veil {
+  background: rgba(0, 0, 0, var(--galerie-veil-dark, 0));
+}
+
+.galerie-funnel-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: clip;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.galerie-funnel-stage.is-active {
+  opacity: 1;
+}
+
+.galerie-funnel-stage.is-interactive {
+  pointer-events: auto;
+}
+
+.funnel-scroller {
+  width: min(1290px, 94vw);
+  padding-top: clamp(4.4rem, 8vh, 5.5rem);
+  padding-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(.95rem, 2vh, 1.35rem);
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.funnel-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  gap: clamp(9px, 1.05vw, 15px);
+}
+
+.funnel-pin {
+  position: relative;
+  flex: 0 0 calc((100% - 8 * clamp(9px, 1.05vw, 15px)) / 9);
+  max-width: 132px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  background: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  outline: none;
+}
+
+.funnel-pin.is-inspected {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.funnel-pin-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid rgba(23, 23, 23, 0.09);
+  box-shadow: 0 14px 30px rgba(23, 23, 23, 0.16);
+  transition: transform .28s var(--ease), box-shadow .28s var(--ease), border-color .25s;
+}
+
+.funnel-pin[data-ratio="tall"] .funnel-pin-media {
+  aspect-ratio: 2.7 / 4;
+}
+
+.funnel-pin[data-ratio="editorial"] .funnel-pin-media {
+  aspect-ratio: 3.2 / 4;
+}
+
+.funnel-pin[data-ratio="compact"] .funnel-pin-media {
+  aspect-ratio: 4 / 4.6;
+}
+
+body.dark .funnel-pin-media {
+  background: #0d0c0b;
+  border-color: rgba(241, 238, 231, 0.14);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65);
+}
+
+.funnel-pin:hover .funnel-pin-media,
+.funnel-pin:focus-visible .funnel-pin-media {
+  transform: translateY(-4px) scale(1.03);
+  border-color: var(--pigment);
+  box-shadow: 0 20px 38px rgba(182, 74, 53, 0.28);
+}
+
+.funnel-pin-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.funnel-pin-title {
+  margin-top: .42rem;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
@@ -1134,13 +1301,13 @@ body.dark .v-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: .45rem;
+  margin-top: .3rem;
 }
 
 .sphere-stage {
   position: relative;
-  width: min(580px, 90vw);
-  height: min(580px, 90vw);
+  width: min(560px, 58vh, 88vw);
+  height: min(560px, 58vh, 88vw);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1671,11 +1838,14 @@ body.dark .prest-num {
   z-index: 3
 }
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: start;
+.contact-wrap {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.contact-main {
+  max-width: 620px;
 }
 
 .contact-main h2 {
@@ -1687,64 +1857,42 @@ body.dark .prest-num {
   color: var(--muted);
   font-size: clamp(.9825rem, calc(1.15vw + 1px), 1.1125rem);
   line-height: 1.72;
-  max-width: 520px
+  max-width: 540px
 }
 
 .contact-main .btn {
   margin-top: 1.8rem
 }
 
-.contact-links {
+.contact-inline-socials {
   display: flex;
-  flex-direction: column;
-  gap: .8rem
+  align-items: center;
+  gap: 1.55rem;
+  margin-top: 1.4rem;
 }
 
-.c-card {
-  display: flex;
-  flex-direction: column;
-  gap: .2rem;
-  padding: 1.1rem 1.3rem;
-  border: 1px solid var(--line);
-  background: var(--bg-alt);
-  transition: border-color .3s, transform .2s var(--ease);
+.contact-inline-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  transition: color .2s var(--ease), transform .2s var(--ease);
 }
 
-body.dark .c-card {
-  background: #050505;
-  border-color: #1c1c1c
+.contact-inline-socials a:hover,
+.contact-inline-socials a:focus-visible {
+  color: var(--pigment);
+  transform: translateY(-2px);
+  outline: none;
 }
 
-.c-card:hover {
-  border-color: var(--pigment);
-  transform: translateX(4px)
-}
-
-.c-card svg {
-  width: 1.3rem;
-  height: 1.3rem;
-  stroke: var(--ink);
-  fill: none;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  margin-bottom: .15rem;
-}
-
-.c-card svg path,
-.c-card svg rect,
-.c-card svg circle {
-  stroke: currentColor
-}
-
-.c-card strong {
-  font-size: .9625rem;
-  font-weight: 600
-}
-
-.c-card span {
-  font-size: .8425rem;
-  color: var(--muted)
+.contact-inline-socials svg {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 
 /* ═══════════════════ FOOTER ═══════════════════ */
@@ -1917,14 +2065,30 @@ body.dark .footer {
   max-height: 85vh;
   display: flex;
   align-items: center;
-  justify-content: center
+  justify-content: center;
+  perspective: 1100px;
 }
 
 .lb-stage img {
   max-width: 100%;
   max-height: 82vh;
   object-fit: contain;
-  border: 1px solid rgba(241, 238, 231, .1)
+  border: 1px solid rgba(241, 238, 231, .1);
+  border-radius: 6px;
+  cursor: pointer;
+  transform-origin: center center;
+  will-change: transform, opacity, border-radius;
+}
+
+.lb-fly-ghost {
+  position: fixed;
+  z-index: 10002;
+  object-fit: contain;
+  pointer-events: none;
+  border: 1px solid rgba(241, 238, 231, .16);
+  transform-origin: center center;
+  will-change: transform, opacity, border-radius;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 .lb-caption {
@@ -2216,29 +2380,24 @@ body.dark .footer {
     grid-column: span 2
   }
 
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: clamp(1.4rem, 3vw, 2rem)
+  .funnel-scroller {
+    width: 96vw;
   }
 
-  .contact-links {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(.5rem, 2.2vw, 1rem);
+  .funnel-row {
+    gap: 8px;
   }
 
-  .c-card {
-    aspect-ratio: 1 / 1;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: clamp(.55rem, 2.2vw, 1.1rem) clamp(.35rem, 1.5vw, .75rem);
-    gap: .28rem;
-    min-width: 0;
+  .funnel-pin {
+    flex: 0 0 calc((100% - 64px) / 9);
   }
 
-  .c-card:hover {
-    transform: translateY(-2px);
+  .funnel-pin-media {
+    border-radius: 10px;
+  }
+
+  .funnel-pin-title {
+    font-size: .68rem;
   }
 }
 
@@ -2324,8 +2483,36 @@ body.dark .footer {
   }
 
   .sphere-stage {
-    width: min(370px, 90vw);
-    height: min(370px, 90vw)
+    width: min(370px, 49dvh, 90vw);
+    height: min(370px, 49dvh, 90vw)
+  }
+
+  .galerie-backdrop {
+    padding: 4rem 0 1.4rem;
+  }
+
+  .funnel-scroller {
+    width: calc(100vw - 12px);
+    padding-top: 4.1rem;
+    gap: .75rem;
+  }
+
+  .funnel-row {
+    gap: 4px;
+  }
+
+  .funnel-pin {
+    flex: 0 0 calc((100% - 32px) / 9);
+  }
+
+  .funnel-pin-media {
+    border-radius: 6px;
+  }
+
+  .funnel-pin-title {
+    margin-top: .22rem;
+    font-size: .5rem;
+    line-height: 1.12;
   }
 
   .sphere-active-label {
@@ -2359,23 +2546,14 @@ body.dark .footer {
     grid-column: span 1
   }
 
-  .c-card svg {
-    width: clamp(1rem, 4.4vw, 1.25rem);
-    height: clamp(1rem, 4.4vw, 1.25rem);
-    margin-bottom: .1rem
+  .contact-inline-socials {
+    gap: 1.4rem;
+    margin-top: 1.25rem;
   }
 
-  .c-card strong {
-    font-size: clamp(.7825rem, calc(3.2vw + 1px), .9225rem);
-    line-height: 1.2
-  }
-
-  .c-card span {
-    font-size: clamp(.6225rem, calc(2.2vw + 1px), .7825rem);
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    max-width: 100%
+  .contact-inline-socials svg {
+    width: 26px;
+    height: 26px;
   }
 
   .footer {
@@ -2515,6 +2693,30 @@ body.dark .footer {
 
   .hero-scroll-ui {
     display: none !important
+  }
+
+  .galerie-runway {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: clamp(2.4rem, 4.5vw, 3.8rem) 0 !important;
+  }
+
+  .galerie-sticky {
+    position: relative !important;
+    top: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .galerie-backdrop {
+    padding: 0 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .galerie-veil,
+  .galerie-funnel-stage {
+    display: none !important;
   }
 
   body.dark .hex-cracks {
