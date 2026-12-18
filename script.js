@@ -95,7 +95,7 @@
       var order = [0, TOTAL_FRAMES - 1];
       var added = { 0: true };
       added[TOTAL_FRAMES - 1] = true;
-      [4, 2, 1].forEach(function (step) {
+      (isMobile ? [4, 2] : [4, 2, 1]).forEach(function (step) {
         for (var i = 0; i < TOTAL_FRAMES; i += step) {
           if (!added[i]) {
             added[i] = true;
@@ -643,6 +643,24 @@
     var embedSlot = card.querySelector('.v-embed-slot');
     var soundBtn = card.querySelector('.v-sound-btn');
     var iframe = card.querySelector('iframe');
+
+    // Chargement à la demande : l'iframe TikTok (lourde) n'est chargée que quand la carte est proche de l'écran
+    if (iframe && videoId) {
+      var tkObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var ifr = card.querySelector('iframe');
+          if (!ifr) return;
+          var muteFlag = card.dataset.muted === 'false' ? '0' : '1';
+          var wanted = 'https://www.tiktok.com/player/v1/' + videoId + '?autoplay=1&mute=' + muteFlag + '&loop=1';
+          if (en.isIntersecting) {
+            if (ifr.getAttribute('src') !== wanted) ifr.setAttribute('src', wanted);
+          } else if (ifr.getAttribute('src')) {
+            ifr.removeAttribute('src');
+          }
+        });
+      }, { rootMargin: '200px 300px' });
+      tkObs.observe(card);
+    }
 
     // Ensure iframe exists with autoplay and muted audio
     if (!iframe && embedSlot && videoId) {
@@ -1707,7 +1725,7 @@
           setHovered(-1);
         }
         velY = dx * 0.0055;
-        velX = dy * 0.0055;
+        velX = e.pointerType === 'touch' ? 0 : dy * 0.0055;
         rotY += velY;
         rotX = Math.max(-1.15, Math.min(1.15, rotX + velX));
         needsRedraw = true;
@@ -1731,7 +1749,7 @@
       }
     }
     stage.addEventListener('pointerup', endDrag);
-    stage.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('pointercancel', function (e) { hasMoved = true; endDrag(e); });
     stage.addEventListener('pointerleave', function () {
       pointerInside = false;
       if (!isDragging) setHovered(-1);
@@ -3020,6 +3038,19 @@
   }
 
   /* ═══════════════════ 12. INITIALISATION AVEC ATTENTE ACTIVE DE THREE.JS ═══════════════════ */
+  // Lance l'init d'une scène 3D seulement quand son canvas approche de l'écran (évite de télécharger les .glb pour rien)
+  function lazyInit(canvasId, initFn) {
+    var el = document.getElementById(canvasId);
+    if (!el || !('IntersectionObserver' in window)) { initFn(); return; }
+    var obs = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        obs.disconnect();
+        initFn();
+      }
+    }, { rootMargin: '600px 0px' });
+    obs.observe(el);
+  }
+
   var experienceStarted = false;
   function startExperience() {
     if (experienceStarted) return;
@@ -3032,8 +3063,8 @@
 
     experienceStarted = true;
     initScene3D();
-    initInteractivePencil();
-    initInteractivePainting();
+    lazyInit('canvasPencil', initInteractivePencil);
+    lazyInit('canvasPainting', initInteractivePainting);
     initGSAP();
   }
 

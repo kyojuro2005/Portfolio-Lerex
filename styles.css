@@ -1314,7 +1314,7 @@ body.dark .funnel-pin-media {
   justify-content: center;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  touch-action: pan-y; /* swipe vertical = scroll de la page, horizontal = rotation de la sphère */
   cursor: grab;
   outline: none;
 }
